@@ -1,0 +1,837 @@
+<title>Splash International</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Splash International: engineering inspection, lifting equipment testing and certification, NDT, HSE consultancy and technical training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap">
+<style>
+/* Layout concept: an inspection document in the Splash identity. White header carries the official logo, charcoal "steel" bands
+   with a faint engineering grid carry the statements, red marks action and findings, services are punched inspection tags,
+   and every section carries a document code like a controlled record.
+   Brand colours from the logo: red gradient #E8262F to #9A1B17, grey gradient #4D4D4F to #8C8C8E, on white.
+   The identity is white-based, so the site deliberately keeps one light theme. */
+:root{
+  color-scheme:light;
+  --paper:#f3f3f4; --surface:#ffffff; --ink:#2a2a2c; --muted:#6a6a6e; --line:#dcdcdf;
+  --band:#3a3a3d; --band-2:#4d4d4f; --band-fg:#ffffff; --band-muted:#c4c4c8; --grid:rgba(255,255,255,.06);
+  --signal:#d8232c; --signal-2:#9a1b17; --signal-ink:#ffffff; --signal-soft:#fbe5e6; --ok:#1f7a55;
+  --head:#ffffff; --head-fg:#4d4d4f;
+  --grad-red:linear-gradient(135deg,#e8262f,#9a1b17);
+  --grad-grey:linear-gradient(135deg,#3a3a3d 0%,#4d4d4f 55%,#5e5e61 100%);
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-ar:"IBM Plex Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  --f-ar-head:"Cairo","IBM Plex Sans Arabic","Segoe UI",sans-serif;
+  --r:4px; --maxw:1200px;
+}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:var(--f-ar);line-height:1.8}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .display{font-family:var(--f-ar-head);font-stretch:normal;letter-spacing:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--head)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-stretch:112%;line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(2.1rem,4.6vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+h3{font-size:1.15rem;font-stretch:105%}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono,.code{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.code{color:var(--muted)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.prose{display:grid;gap:1rem;max-width:68ch}
+.prose p{color:var(--ink)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--head);color:var(--head-fg);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+header.top::after{content:"";position:absolute;inset:auto 0 -1px 0;height:3px;background:var(--grad-red);transform-origin:left;transform:scaleX(.18)}
+html[dir="rtl"] header.top::after{transform-origin:right}
+.top .wrap{display:flex;align-items:center;gap:1.25rem;min-height:76px}
+.brand img{height:50px;width:auto;display:block}
+.brand .lg-ar{display:none}html[dir="rtl"] .brand .lg-en{display:none}html[dir="rtl"] .brand .lg-ar{display:block}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-shrink:0}
+.brand-mark{width:38px;height:38px;flex-shrink:0}
+.brand-name{font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:1rem;letter-spacing:.06em;line-height:1}
+.brand-name small{display:block;font-family:var(--f-mono);font-stretch:normal;font-weight:500;font-size:.6rem;letter-spacing:.32em;color:var(--band-muted);margin-top:.3rem}
+nav.main{display:flex;gap:.15rem;margin-inline-start:auto;flex-wrap:nowrap}
+nav.main a{text-decoration:none;font-size:.86rem;font-weight:500;padding:.5rem .55rem;border-radius:var(--r);color:var(--head-fg);white-space:nowrap}
+nav.main a:hover{color:var(--signal);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--signal);box-shadow:inset 0 -2px 0 var(--signal)}
+.top-actions{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 .9rem var(--f-body);padding:.7rem 1.1rem;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;line-height:1.2}
+html[lang="ar"] .btn{font-family:var(--f-ar)}
+.btn-signal{background:var(--grad-red);color:var(--signal-ink);box-shadow:0 2px 8px rgba(154,27,23,.25)}
+.btn-signal:hover{filter:brightness(1.07)}
+.btn-ghost{background:transparent;border-color:currentColor;color:inherit}
+.btn-ghost:hover{background:rgba(127,127,127,.1)}
+.btn-sm{padding:.45rem .75rem;font-size:.8rem}
+.lang-btn{font-family:var(--f-ar);font-weight:600}
+html[lang="ar"] .lang-btn{font-family:var(--f-body)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--head-fg);border-radius:var(--r);padding:.45rem .6rem;cursor:pointer}
+@media (max-width:1240px){
+  nav.main{position:fixed;inset:calc(76px + env(safe-area-inset-top,0px)) 0 auto 0;flex-direction:column;background:var(--head);padding:.5rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--signal);display:none;max-height:calc(100vh - 76px);overflow:auto;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  nav.main.open{display:flex}
+  nav.main a{font-size:1rem;padding:.75rem .5rem}
+  .menu-btn{display:inline-flex;margin-inline-start:auto}
+  .top-actions .rfq-top{display:none}
+}
+
+/* Bands */
+.band{background-color:var(--band);color:var(--band-fg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--grad-grey);background-size:32px 32px,32px 32px,100% 100%;position:relative;overflow:hidden}
+.band > .wrap,.band > div{position:relative}
+.band.mark-bg::before{content:"";position:absolute;inset-block:-10%;inset-inline-end:-6%;width:min(560px,60vw);background:url(assets/mark-white.png) no-repeat center/contain;opacity:.05;pointer-events:none}
+.redline{height:4px;background:var(--grad-red)}
+.band .lead{color:var(--band-muted)}
+.band .code{color:var(--band-muted)}
+section.sec{padding-block:clamp(3rem,7vw,5.5rem)}
+.sec-head{display:grid;gap:.8rem;margin-bottom:2.2rem;max-width:72ch}
+.sec-head .code{display:flex;gap:.75rem;align-items:center}
+.sec-head .code::after{content:"";height:1px;width:48px;background:currentColor;opacity:.5}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding-block:clamp(2.5rem,6vw,4.5rem)}
+.hero h1 .accent{color:#ff4a52}
+.hero-copy{display:grid;gap:1.4rem;min-width:0}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero-svg{direction:ltr;width:100%;max-width:100%;height:auto;color:var(--band-fg)}
+.hero-svg .dim{stroke:var(--band-muted)}
+.hero-svg text{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;fill:var(--band-muted)}
+.hero-svg .sig{stroke:#ff4a52;fill:none}
+.hero-svg text.sigt{fill:#ff5a61;font-weight:600}
+.hook-grp{animation:lower 3.2s cubic-bezier(.4,0,.2,1) .3s both}
+.rope{animation:rope 3.2s cubic-bezier(.4,0,.2,1) .3s both;transform-origin:top;transform-box:fill-box}
+@keyframes lower{from{transform:translateY(-60px)}to{transform:translateY(0)}}
+@keyframes rope{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.hook-grp,.rope{animation:none}}
+.statement{border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.12)}
+.statement .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;padding-block:1.1rem}
+.statement span{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);display:flex;align-items:center;gap:.6rem}
+html[lang="ar"] .statement span{font-family:var(--f-ar);letter-spacing:0;font-size:.9rem}
+.statement span::before{content:"";width:8px;height:8px;background:var(--grad-red);transform:rotate(45deg)}
+
+/* Inspection tags (services) */
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.tag{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px 6px 6px 6px;padding:2.6rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;text-decoration:none;transition:transform .2s,border-color .2s;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
+.tag:hover{transform:translateY(-3px);border-color:var(--signal)}
+.tag .tag-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:.6rem}
+.tag .tag-no{font-family:var(--f-mono);font-size:.72rem;font-weight:600;color:var(--signal);letter-spacing:.06em}
+.tag p{color:var(--muted);font-size:.94rem}
+.tag .more{margin-top:auto;font-weight:600;font-size:.88rem;color:var(--signal)}
+.tag .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;padding:.2rem .45rem;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+@media (max-width:980px){.tags{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tags{grid-template-columns:1fr}}
+
+/* Generic grids */
+.grid{display:grid;gap:1.25rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.item{display:grid;gap:.45rem;align-content:start;padding-top:1rem;border-top:2px solid var(--ink)}
+.item p{color:var(--muted);font-size:.95rem}
+.band .item{border-top-color:var(--signal)}
+.band .item p{color:var(--band-muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+
+/* Process sequence (a real order) */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;border:1px solid var(--line);background:var(--surface);border-radius:var(--r)}
+.step{padding:1.4rem 1.2rem;display:grid;gap:.5rem;align-content:start;border-inline-start:1px solid var(--line);counter-increment:s}
+.step:first-child{border-inline-start:0}
+.step::before{content:"STEP " counter(s,decimal-leading-zero);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--signal);font-weight:600}
+html[lang="ar"] .step::before{content:"المرحلة " counter(s,decimal-leading-zero);font-family:var(--f-ar);letter-spacing:0}
+.step p{color:var(--muted);font-size:.9rem}
+@media (max-width:980px){.steps{grid-template-columns:1fr}.step{border-inline-start:0;border-top:1px solid var(--line)}.step:first-child{border-top:0}}
+
+/* Industries */
+.ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ind article{background:var(--surface);padding:1.4rem;display:grid;gap:.6rem;align-content:start}
+.ind svg{width:34px;height:34px;color:var(--signal)}
+.ind p{color:var(--muted);font-size:.93rem}
+
+/* Page header */
+.phead .wrap{padding-block:clamp(2.5rem,6vw,4rem);display:grid;gap:1rem}
+.crumb{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted)}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--band-fg)}
+html[lang="ar"] .crumb,html[lang="ar"] .mono,html[lang="ar"] .code:not([dir="ltr"]){font-family:var(--f-ar);letter-spacing:0;text-transform:none;font-size:.85rem}
+
+/* Scope list */
+.scope{columns:2;column-gap:2.5rem;list-style:none;padding:0;margin:0}
+.scope li{break-inside:avoid;display:flex;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.scope li .n{font-family:var(--f-mono);font-size:.72rem;color:var(--signal);padding-top:.2rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.scope{columns:1}}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.aside-box{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));display:grid;gap:1rem}
+
+/* Standards */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:start;padding:.9rem 1rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+html[lang="ar"] th{font-family:var(--f-ar);letter-spacing:0;font-size:.82rem}
+tr:last-child td{border-bottom:0}
+td.std{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;padding:.2rem .55rem;border-radius:99px;background:var(--signal-soft);color:var(--signal);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Placeholders: clearly marked content to be supplied */
+.ph{border:1.5px dashed var(--signal);border-radius:var(--r);padding:1.25rem;background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--signal) 5%,transparent) 10px 20px);display:grid;gap:.5rem;align-content:start}
+.ph .ph-label{font-family:var(--f-mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;color:var(--signal);text-transform:uppercase}
+html[lang="ar"] .ph .ph-label{font-family:var(--f-ar);letter-spacing:0;font-size:.8rem}
+.ph p{color:var(--muted);font-size:.92rem}
+.ph-inline{border-bottom:1.5px dashed var(--signal);color:var(--signal)}
+
+/* Project cards */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filters button{font:500 .85rem var(--f-body);padding:.45rem .85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;cursor:pointer}
+html[lang="ar"] .filters button{font-family:var(--f-ar)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:.86rem}
+.proj dt{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+html[lang="ar"] .proj dt{font-family:var(--f-ar);letter-spacing:0;font-size:.8rem;text-transform:none}
+.proj dd{margin:0}
+
+/* Forms */
+form.rfq{display:grid;gap:1.1rem}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+.field{display:grid;gap:.35rem}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.86rem}
+label .req{color:var(--signal)}
+input,select,textarea{font:inherit;font-size:.95rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:0;border-color:transparent}
+.drop{border:1.5px dashed var(--line);border-radius:var(--r);padding:1.1rem;text-align:center;color:var(--muted);font-size:.9rem;cursor:pointer;background:var(--paper)}
+.drop.over{border-color:var(--signal);color:var(--signal)}
+.drop input{display:none}
+.files{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.3rem;font-family:var(--f-mono);font-size:.78rem;text-align:start}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.88rem;color:var(--muted)}
+.check input{width:auto;margin-top:.3rem}
+.notice{border-inline-start:3px solid var(--ok);background:var(--surface);padding:1rem 1.2rem;border-radius:var(--r);display:grid;gap:.4rem}
+.notice strong{color:var(--ok)}
+.err{color:var(--signal);font-size:.82rem}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem}
+.cats button{font:500 .84rem var(--f-body);padding:.5rem .8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);cursor:pointer;text-align:start}
+html[lang="ar"] .cats button{font-family:var(--f-ar)}
+.cats button:hover,.cats button[aria-pressed="true"]{border-color:var(--signal);color:var(--signal)}
+
+/* CTA band */
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-block:2.5rem}
+.cta h2{max-width:28ch}
+
+/* Footer */
+footer{background:var(--grad-grey);background-color:var(--band);color:var(--band-muted);font-size:.9rem;border-top:4px solid var(--signal)}
+footer .flogo{height:46px;width:auto}
+footer .flogo.lg-ar{display:none}html[dir="rtl"] footer .flogo.lg-en{display:none}html[dir="rtl"] footer .flogo.lg-ar{display:block}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding-block:3rem 1.5rem}
+footer h4{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--band-fg);margin:0 0 .8rem;font-weight:500}
+html[lang="ar"] footer h4{font-family:var(--f-ar);letter-spacing:0;font-size:.85rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--band-fg)}
+.foot-base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-size:.8rem}
+@media (max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){footer .wrap{grid-template-columns:1fr}}
+
+/* WhatsApp */
+.wa{position:fixed;inset-inline-end:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:.5rem;background:#1f8f4e;color:#fff;border-radius:99px;padding:.7rem 1rem;text-decoration:none;font-weight:600;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa svg{width:20px;height:20px}
+html[dir="rtl"] .flip{transform:scaleX(-1)}
+.values{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:760px){.vm{grid-template-columns:1fr}}
+.vm .panel{display:grid;gap:.75rem;align-content:start}
+.vm .panel h3{font-size:1.4rem}
+.news article{display:grid;gap:.4rem}
+.downloads{display:flex;gap:.75rem;flex-wrap:wrap}
+main{min-height:60vh}
+.stats{background:var(--surface);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:1.6rem}
+.stat{display:grid;gap:.2rem;padding-inline:1.2rem;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat b{font-family:var(--f-display);font-stretch:112%;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1;background:var(--grad-red);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.9rem}
+.stats-note{font-size:.75rem;color:var(--muted);padding-bottom:1rem;margin-top:-.6rem}
+@media (max-width:860px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 0}.stat{border-inline-start:0;padding-inline:0}.stat:last-child{grid-column:1/-1}}
+.accr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;display:grid;gap:.45rem;align-content:start;border-top:3px solid var(--band-2)}
+.acard.acc,.acard.cert{border-top-color:var(--signal)}
+.acard .std{font-family:var(--f-mono);font-weight:600;font-size:.95rem}
+.acard .typ{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .acard .typ{font-family:var(--f-ar);letter-spacing:0;font-size:.78rem}
+.acard p{font-size:.9rem;color:var(--muted)}
+.acard .ver{font-size:.75rem;color:var(--signal);border-top:1px dashed var(--line);padding-top:.45rem}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--surface);padding:1.1rem 1.2rem;display:grid;gap:.25rem}
+.facts b{font-size:1.05rem}
+@media (max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
+.countries{display:flex;flex-wrap:wrap;gap:.5rem}
+.countries span{padding:.4rem .8rem;border:1px solid rgba(255,255,255,.3);border-radius:99px;font-weight:500}
+.countries span:first-child{background:var(--grad-red);border-color:transparent}
+.chan{display:grid;gap:.15rem;border-top:1px solid var(--line);padding-top:.7rem}
+.chan a,.chan .v{font-weight:600;text-decoration:none}
+.chan a:hover{color:var(--signal)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Splash International">
+      <img class="lg-en" src="assets/logo-mark-left.png" alt="Splash International" width="178" height="56">
+      <img class="lg-ar" src="assets/logo-mark-right.png" alt="إسبلاش إنترناشونال" width="178" height="56">
+    </a>
+    <nav class="main" id="nav" aria-label="Main"></nav>
+    <div class="top-actions">
+      <a class="btn btn-signal btn-sm rfq-top" href="#contact" data-i="rfq"></a>
+      <button class="btn btn-ghost btn-sm lang-btn" id="lang" type="button"></button>
+      <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Menu</span></button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<a class="wa" href="#contact" id="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span data-i="wa"></span></a>
+
+<script>
+/* ---------- Content (EN / AR). Text marked PH is placeholder awaiting approved company information. ---------- */
+const D = {
+en:{
+ dir:"ltr", langName:"العربية",
+ nav:[["home","Home"],["about","About Us"],["services","Services"],["industries","Industries"],["projects","Projects"],["quality","Quality"],["training","Training"],["careers","Careers"],["contact","Contact Us"]],
+ ui:{rfq:"Request a Quotation",wa:"WhatsApp",more:"View scope",explore:"Explore our services",talk:"Request an inspection",ph:"Placeholder",home:"Home",scope:"Scope of services",allServices:"All services",related:"Request this service",docref:"Doc. ref",process:"How the work is carried out",sendInq:"Submit inquiry",required:"Required",
+  phContact:"To be provided by Splash International", news:"News & announcements", newsPh:"Company news and announcements will be published here from the CMS.", dl:"Downloads", dlProfile:"Company profile (PDF)", dlDocs:"Approved technical documents", dlPh:"Files will be available once approved for publication.",
+  formOk:"Inquiry captured (prototype)", formOkBody:"This preview is not connected to a mail server or CRM yet. In the live site, the inquiry and attachments will be delivered securely to the Splash International team.",
+  errReq:"Please complete the required fields marked *.", errEmail:"Please enter a valid business email address.",
+  attach:"Drag files here or click to attach documents and images", attachHint:"PDF, Word, Excel, JPG, PNG. Up to 10 files.",
+  consent:"I agree that Splash International may use the information provided to respond to this inquiry, in line with its privacy policy.",
+  filterAll:"All divisions", location:"Location", map:"Open in Google Maps", social:"Follow us",
+  rights:"All rights reserved.", privacy:"Privacy policy", terms:"Terms of use", sitemapNote:"Prototype preview. Content marked as placeholder awaits approved company information."},
+ home:{
+  eyebrow:"Engineering inspection · Testing · Certification · HSE · Training",
+  h1a:"Engineering Excellence.", h1b:"Safety Without Compromise.",
+  lead:"A trusted partner delivering integrated engineering inspection, testing, certification, occupational health and safety consultancy, and professional training solutions.",
+  statement:["Protecting People","Ensuring Safety","Delivering Confidence"],
+  divTitle:"Four principal business divisions", divLead:"Splash International provides integrated engineering and safety solutions through four principal business divisions.",
+  introTitle:"An integrated engineering and safety partner",
+  whyTitle:"Why choose Splash International?", whyLead:"Splash International aims to establish itself as a reliable technical and safety partner by combining multiple specialized services under one professional organization.",
+  indTitle:"Industries we serve", indLead:"Every industry has unique operational requirements, equipment risks, technical challenges, and safety obligations.",
+  apprTitle:"Our working approach", apprLead:"A structured service delivery approach ensures that each assignment is managed professionally and in accordance with the agreed requirements.",
+  qTitle:"Quality, standards & professional compliance",
+  ctaTitle:"Need equipment inspected, tested or certified?", ctaBtn:"Start an inquiry"},
+ overview:[
+  "Splash International is a professional engineering inspection, testing, certification, occupational health and safety consultancy, and technical training company providing integrated solutions to industrial, commercial, and infrastructure sectors.",
+  "The company delivers a comprehensive portfolio of technical and professional services designed to ensure equipment safety, operational reliability, workplace protection, regulatory compliance, and continuous improvement across different industrial environments.",
+  "Splash International specializes in the inspection and testing of lifting equipment and accessories, engineering inspection, Non-Destructive Testing (NDT), issuance of equipment fitness certificates, occupational health and safety consultancy, HSE management systems, and specialized technical training programs.",
+  "Through its technical capabilities, qualified personnel, structured inspection procedures, and commitment to professional excellence, Splash International supports organizations in protecting their workforce, maintaining their assets, minimizing operational risks, and improving overall performance.",
+  "The company aims to establish long-term business relationships by providing reliable technical solutions, accurate inspection results, professional engineering consultancy, and customized services that address the specific operational requirements of each client."],
+ vision:"To become a leading and internationally recognized provider of engineering inspection, testing, certification, and occupational health and safety solutions, distinguished by technical excellence, professional integrity, and continuous innovation.",
+ mission:"To deliver reliable, high-quality engineering and safety services through specialized technical expertise, qualified professionals, and internationally recognized best practices, helping our clients achieve safer workplaces, reliable operations, regulatory compliance, and sustainable business performance.",
+ values:[["Safety First","Prioritizing the protection of human life, property, and operational environments."],["Professional Integrity","Maintaining transparency, accountability, and ethical business practices."],["Quality Excellence","Ensuring accuracy, consistency, and reliability in every service delivered."],["Technical Competence","Applying specialized engineering knowledge and practical expertise."],["Client Satisfaction","Developing effective solutions based on client requirements and expectations."],["Continuous Improvement","Investing in people, processes, technology, and professional development."],["Reliability","Building lasting relationships through commitment, responsibility, and dependable results."],["Independence & Impartiality","Avoiding conflicts of interest and refusing gifts or advantages that could compromise our integrity."]],
+ about:{title:"About Splash International",lead:"Company overview, vision, mission, values, and the organizational capabilities behind every assignment.",vTitle:"Our Vision",mTitle:"Our Mission",valTitle:"Our Corporate Values",divTitle:"Company divisions & organizational capabilities",divLead:"The company operates through specialized business functions that support the delivery of its services.",posTitle:"Our positioning",
+  positioning:["Splash International is an integrated engineering and safety solutions provider rather than a company limited to a single inspection activity.","We support clients throughout different stages of their operational activities, from equipment inspection and technical testing to certification, engineering assessment, safety management, risk control, and workforce competency development.","We are committed to protecting people, preserving assets, improving operational reliability, and supporting organizations in achieving safer and more efficient working environments."]},
+ divisions:[
+  ["Engineering Inspection Division","Assesses the integrity and condition of industrial equipment, metallic structures, storage tanks, pressure equipment, and piping, and prepares engineering condition assessments."],
+  ["Lifting Equipment Inspection & Certification Division","Carries out thorough examination, periodic inspection, functional and load testing of lifting equipment and accessories, and issues inspection reports and certificates of fitness."],
+  ["Non-Destructive Testing Division","Applies VT, UT, MT, PT, thickness measurement, and hardness testing to detect surface and subsurface discontinuities without damaging the examined components."],
+  ["Occupational Health & Safety Consultancy Division","Helps clients establish, implement, and improve HSE management systems, risk assessments, emergency planning, audits, and site safety supervision."],
+  ["Training & Professional Development Division","Designs and delivers safety and technical training programs that build workforce competency and safety awareness."],
+  ["Technical Operations & Project Management","Plans assignments, allocates qualified personnel and technical resources, and coordinates execution according to the agreed scope of work."],
+  ["Quality Management & Compliance","Maintains structured procedures, accurate documentation, and continuous improvement so that services meet applicable client, regulatory, and industry requirements."]],
+ services:[
+  {id:"lifting",no:"DIV-01",short:"Lifting Equipment",title:"Lifting Equipment Inspection, Testing & Certification",chips:["Thorough examination","Load test","Certificate of fitness"],
+   summary:"Inspection, examination and testing of lifting equipment and accessories to verify structural integrity, mechanical condition, and operational safety.",
+   intro:["Splash International provides specialized inspection, examination, and testing services for lifting equipment and lifting accessories to verify their structural integrity, mechanical condition, operational safety, and suitability for continued use.","The inspection activities are conducted in accordance with applicable technical requirements, relevant international standards, manufacturer recommendations, and regulatory requirements, as appropriate to the equipment and inspection scope.","The objective is to identify defects, deterioration, damage, unsafe conditions, and potential failure mechanisms that could compromise lifting operations."],
+   scope:["Overhead and Gantry Cranes Inspection","Mobile and Truck-Mounted Cranes Inspection","Tower Cranes Inspection","Forklifts Inspection","Mobile Elevating Work Platforms (MEWPs) Inspection","Manlifts and Personnel Lifting Equipment Inspection","Hoists and Winches Inspection","Lifting Gears and Accessories Inspection","Wire Rope Slings Inspection","Chain Slings Inspection","Webbing and Round Slings Inspection","Shackles, Hooks, Eyebolts, and Connecting Accessories Inspection","Lifting Beams and Spreader Beams Inspection","Below-the-Hook Lifting Devices Inspection","Load Testing and Proof Load Testing","Functional and Operational Testing","Thorough Examination and Periodic Inspection","Inspection Reports and Certificates of Fitness"],
+   extra:[["Inspection & Certification Process",["The inspection process includes reviewing equipment identification and documentation, conducting visual and physical examinations, assessing the condition of critical components, performing applicable functional and load tests, evaluating inspection findings, and documenting the results.","Equipment that satisfies the applicable acceptance criteria may be issued with the relevant inspection report and certificate of fitness, subject to the inspection scope and applicable certification requirements."]]],
+   steps:["Equipment identification & documentation review","Visual and physical examination","Critical component assessment","Functional and load testing","Evaluation, report & certificate of fitness"],cat:1},
+  {id:"ndt",no:"DIV-02",short:"Engineering Inspection & NDT",title:"Engineering Inspection & Non-Destructive Testing (NDT)",chips:["UT","MT","PT","VT","UTM"],
+   summary:"Integrity and condition assessment of equipment, structures, welds, tanks and components using non-destructive methods.",
+   intro:["Splash International provides engineering inspection and non-destructive testing services to assess the integrity, condition, and reliability of industrial equipment, metallic structures, welded joints, storage tanks, and mechanical components.","These services help identify surface and subsurface discontinuities, material deterioration, corrosion, thickness reduction, and other potential defects without unnecessarily damaging the examined components.","The company applies suitable inspection methods based on material characteristics, component geometry, service conditions, and client requirements."],
+   scope:["Visual Testing (VT)","Ultrasonic Testing (UT)","Magnetic Particle Testing (MT / MPI)","Liquid Penetrant Testing (PT / DPI)","Ultrasonic Thickness Measurement (UTM)","Hardness Testing (HB)","Weld Inspection and Evaluation","Structural Steel Inspection","Storage Tanks Inspection","Pressure Equipment Inspection","Piping and Pipeline Inspection","Corrosion Assessment and Thickness Monitoring","Mechanical Equipment Inspection","Engineering Condition Assessment","Technical Inspection Reports and Documentation"],
+   extra:[["Engineering Assessment & Reporting",["Each inspection activity is supported by a structured technical process that includes defining the inspection scope, selecting appropriate testing techniques, performing examinations, recording measurements and observations, evaluating the findings against applicable acceptance criteria, and preparing professional technical reports.","The results provide clients with valuable information for maintenance planning, operational decisions, asset integrity management, and corrective actions."]]],
+   steps:["Define the inspection scope","Select testing techniques","Perform examinations & record measurements","Evaluate against acceptance criteria","Prepare the technical report"],cat:3},
+  {id:"hse",no:"DIV-03",short:"HSE Consultancy",title:"Occupational Health, Safety & Environmental Consultancy",chips:["ISO 45001","HIRA","JSA","Audits"],
+   summary:"HSE consultancy to establish, implement, maintain and improve effective occupational health, safety and environmental practices.",
+   intro:["Splash International delivers professional HSE consultancy services designed to help organizations establish, implement, maintain, and improve effective occupational health, safety, and environmental management practices.","The company supports clients in identifying workplace hazards, evaluating operational risks, developing preventive and protective measures, improving safety performance, and ensuring compliance with applicable legal, regulatory, and international requirements.","The consultancy approach focuses on practical implementation and sustainable safety performance rather than documentation alone."],
+   scope:["Occupational Health & Safety Consultancy","Environmental Management Consultancy","HSE Management Systems Development and Implementation","ISO 45001 Implementation and Support","ISO 14001 Implementation and Support","ISO 9001 Quality Management Support","ISO/IEC 17020 Inspection Body Requirements Support, where applicable","Hazard Identification and Risk Assessment (HIRA)","Job Safety Analysis (JSA)","Risk Assessment Preparation and Review","Method Statements Preparation and Review","Emergency Response Plans Development","Rescue Plans Development","Emergency Preparedness and Response Assessment","Fire Prevention and Protection Consultancy","Workplace Safety Inspections","HSE Audits and Compliance Assessments","Internal Audit Support","Corrective and Preventive Action Planning","Accident and Incident Investigation Support","HSE Performance Monitoring and Reporting","Site Safety Supervision","Provision of Qualified HSE Personnel","Safety Procedures and Operational Documentation"],
+   extra:[["HSE Documentation & Management Support",["The company assists organizations in developing and maintaining the technical and administrative documentation required to support effective safety management, including policies, procedures, risk assessments, emergency plans, inspection checklists, audit reports, safety instructions, and operational control documents."]],["Site-Based HSE Services",["Splash International can provide specialized safety personnel and consultancy support for industrial sites, construction projects, ports, manufacturing facilities, and other operational environments, according to the client's requirements and agreed scope of work."]]],
+   steps:null,cat:5},
+  {id:"training",no:"DIV-04",short:"Training & Workshops",title:"Professional Training & Technical Workshops",chips:["Firefighting","Working at height","Rigging"],
+   summary:"Specialized training programs and workshops that improve workforce competency, safety awareness and technical capability.",cat:7}],
+ training:{title:"Professional Training & Technical Workshops",
+  intro:["Splash International provides specialized training programs and professional development workshops designed to improve workforce competency, enhance safety awareness, and strengthen the technical capabilities of employees across different industries.","The training methodology combines theoretical knowledge, practical demonstrations, interactive sessions, and real-world industrial scenarios to ensure that participants gain applicable knowledge and skills.","Training programs can be customized according to the client's operational activities, workforce requirements, risk exposure, and competency development objectives."],
+  progTitle:"Training programs include",
+  programs:["Occupational Health & Safety Training","Basic and Advanced Firefighting","Emergency Response and Preparedness","First Aid Training","Working at Height Safety","Confined Space Entry and Safety","Lifting Operations and Rigging Safety","Crane and Lifting Equipment Safety Awareness","Risk Assessment and Hazard Identification","Job Safety Analysis Training","Industrial Safety Awareness","Electrical Safety","Personal Protective Equipment (PPE)","Permit to Work Systems","Environmental Awareness","Accident Prevention and Incident Reporting","Specialized Technical Inspection Workshops","Customized Industrial Safety Training"],
+  methTitle:"Training delivery methods",
+  methods:"Training activities may be delivered through classroom-based sessions, practical workshops, on-site training, demonstrations, and customized corporate training programs.",
+  modes:["Classroom sessions","Practical workshops","On-site training","Demonstrations","Corporate programs"],
+  admin:"Training administration may include participant registration, attendance monitoring, training materials, assessments, competency evaluation, and training completion documentation, according to the agreed training program.",
+  calTitle:"Upcoming sessions", calPh:"Course dates, duration, venue and seats will be published from the CMS once the training calendar is approved.",
+  regTitle:"Training inquiry & registration", regLead:"Register participants for a program or request a customized corporate course."},
+ industries:{title:"Industries We Serve",lead:"Splash International provides specialized services to a diverse range of industrial and commercial sectors, understanding that every industry has unique operational requirements, equipment risks, technical challenges, and safety obligations.",
+  items:[["port","Ports & Maritime Industry","Supporting ports, terminals, shipping companies, and maritime operators through lifting equipment inspection, cargo-handling equipment examination, NDT services, operational safety consultancy, and workforce training."],
+  ["oil","Oil & Gas Industry","Providing engineering inspection, equipment integrity assessment, NDT, lifting equipment certification, HSE consultancy, and safety management support for oil and gas facilities and associated operations."],
+  ["con","Construction & Contracting","Supporting construction companies and infrastructure projects through lifting equipment inspection, site safety consultancy, risk assessment, method statements, safety supervision, and specialized training."],
+  ["mfg","Manufacturing & Industrial Facilities","Delivering inspection and testing services for industrial machinery, lifting equipment, metallic structures, storage tanks, and mechanical components, alongside workplace safety consultancy and technical training."],
+  ["pet","Petrochemical Industry","Providing specialized inspection, NDT, equipment condition assessment, safety consultancy, and operational risk management support for petrochemical facilities."],
+  ["log","Logistics & Warehousing","Supporting warehouses, distribution centers, and logistics operators through forklift inspection, lifting accessories examination, material-handling equipment assessment, and occupational safety services."],
+  ["nrg","Infrastructure & Energy","Providing engineering inspection, safety consultancy, technical assessment, and workforce training for infrastructure, utilities, and energy-related projects."]]},
+ quality:{title:"Quality, Standards & Professional Compliance",
+  intro:["Quality and technical reliability are fundamental principles of Splash International's service delivery.","The company emphasizes structured operational procedures, technical competence, accurate documentation, and continuous improvement to ensure that its services meet applicable client, regulatory, and industry requirements."],
+  stdTitle:"Management systems & technical standards",stdLead:"Relevant management systems and technical standards applied to our work.",
+  cols:["Standard","Title","Status"],
+  stds:[["ISO 9001:2015","Quality Management Systems","Certified"],["ISO 14001:2015","Environmental Management Systems","Certified"],["ISO 45001:2018","Occupational Health and Safety Management Systems","Certified"],["ISO/IEC 17020:2012","Conformity Assessment: Requirements for the Operation of Various Types of Bodies Performing Inspection","Accredited by EGAC"],["Technical codes","Relevant international standards and technical codes applicable to lifting equipment, NDT, engineering inspection, and industrial safety","Applied as relevant"]],
+  certTitle:"Certifications, accreditations & memberships",
+  certPh:"Add the company's actual certificates here: issuing body, certificate number, approved scope, and validity dates, with a scanned copy. Every claim must reflect the current approved scope, validity, and authorization.",
+  certSlots:["Management system certificate","Inspection body accreditation","Professional memberships","Personnel qualifications (e.g. NDT levels)"]},
+ projects:{title:"Projects & Technical Experience",
+  intro:"Splash International's project portfolio represents its practical capabilities and experience in delivering engineering inspection, testing, certification, consultancy, and training services across different industries.",
+  intro2:"The portfolio presents documented project references and approved project information only.",
+  fields:["Project title","Client or industry sector","Location","Scope of work","Services provided","Equipment / assets","Technical activities","Completion","Supporting documents"],
+  phTitle:"Project reference awaiting approval",phBody:"Replace with an approved project profile. Publish the client name only where authorized.",
+  sample:"Example layout"},
+ why:[["Integrated Service Portfolio","A comprehensive range of inspection, testing, certification, engineering, HSE consultancy, and technical training services."],["Technical Expertise","Access to specialized technical personnel with relevant knowledge and practical experience in engineering inspection and industrial safety."],["Professional Inspection Methodology","Structured inspection activities, appropriate testing methods, and technical evaluation based on the applicable requirements."],["Accurate Technical Documentation","Clear inspection reports, documented findings, and organized technical records to support client decisions and compliance obligations."],["Industry-Focused Solutions","Services developed around the operational requirements and technical challenges of different industrial sectors."],["Commitment to Safety","A consistent focus on protecting personnel, equipment, facilities, and business operations."],["Long-Term Client Partnerships","Building professional relationships through reliability, responsiveness, transparency, and continuous service improvement."]],
+ approach:[["Understanding Client Requirements","Identifying the client's needs, operational conditions, service expectations, and applicable technical requirements."],["Technical Assessment & Planning","Defining the scope of work, inspection or consultancy methodology, required resources, and execution arrangements."],["Service Execution","Conducting inspection, testing, consultancy, or training activities through appropriately qualified personnel and suitable technical resources."],["Evaluation & Documentation","Reviewing technical findings, evaluating results, and preparing the required reports and supporting documentation."],["Client Communication & Follow-Up","Communicating results, addressing technical observations, and supporting clients with recommendations and follow-up requirements within the agreed scope."]],
+ careers:{title:"Careers",lead:"Professional opportunities for engineers, inspectors, NDT technicians, HSE professionals, and trainers who share our commitment to safety and technical excellence.",
+  vacTitle:"Current vacancies",vacPh:"Open positions will be listed here from the CMS, each with location, requirements, and an apply button.",
+  areas:["Lifting equipment inspectors","NDT technicians","Engineering inspectors","HSE officers & supervisors","Safety trainers","Technical coordinators"],areasTitle:"Areas we recruit for",areasNote:"Indicative areas based on our service divisions.",
+  formTitle:"Recruitment inquiry",formLead:"Send your CV for current or future opportunities.",
+  f:{name:"Full name",email:"Email",phone:"Telephone",position:"Position of interest",exp:"Years of experience",quals:"Qualifications & certifications",cv:"Attach CV and certificates"}},
+ contact:{title:"Contact & Business Development",lead:"Splash International welcomes inquiries from industrial organizations, contractors, project owners, manufacturers, and commercial entities seeking professional engineering inspection, testing, certification, HSE consultancy, and training services.",
+  catTitle:"What do you need?",
+  cats:["Request an Inspection","Request Load Testing","Request Equipment Certification","Request NDT Services","Request Engineering Inspection","Request HSE Consultancy","Request HSE Personnel","Request Corporate Training","Request a Technical Consultation","General Business Inquiry"],
+  formTitle:"Inquiry & quotation request",
+  f:{company:"Company name",person:"Contact person",email:"Business email",phone:"Telephone",cat:"Service category",details:"Project or equipment details",detailsPh:"Equipment type, quantity, capacity / SWL, last inspection date…",loc:"Location",extra:"Additional requirements"},
+  chTitle:"Communication channels",ch:[["Head office","Address"],["Telephone","Phone"],["Email","Email"],["WhatsApp Business","WhatsApp"],["Working hours","Hours"]]},
+ facts:{title:"Company facts",items:[["Established","2017"],["Legal form","Egyptian shareholding company"],["Head office","Maadi, Cairo, Egypt"],["Trademark","Registered with the Egyptian Ministry of Trade"],["Team experience","15+ years"]],presenceTitle:"Where we operate",presence:["Egypt","Oman","Tanzania","Yemen","Algeria","Libya"],presenceText:"From its head office in Cairo, Splash International has expanded into international markets in the Sultanate of Oman, Tanzania, Yemen, Algeria, and Libya."},
+ stats:{title:"Splash International in numbers",note:"Figures from the company profile, to be refreshed before launch.",items:[["80,000+","Inspection certificates issued"],["850+","Completed projects"],["88+","Local clients"],["4+","International clients"],["15+","Years of team experience"]]},
+ special:{title:"Specialist field services",lead:"Further services delivered by our field teams and certified partners.",items:[
+  ["Safe lifting plans","Preparing rigging and lifting plans and supervising lifting operations to prevent accidents and protect personnel and facilities."],
+  ["Scaffolding inspection & approval","Inspecting and approving scaffolds and issuing certificates of their safety, with scaffolding design to international standards."],
+  ["Drilling tubulars & piping inspection","Inspection and testing of tubulars and pipes for land and offshore rigs against international standards."],
+  ["Dropped objects surveys","Identifying and controlling objects at risk of falling from height."],
+  ["Calibration & hydrostatic testing","Calibration of pressure, temperature and weighing instruments, and hydrostatic tests, through certified partners."],
+  ["Rope access & work at height","Safe working at height using rope access techniques, delivered by internationally certified teams."],
+  ["Confined space rescue teams","Certified, trained rapid rescue teams for work inside confined spaces or at height."],
+  ["Qualified manpower supply","Qualified administrative and technical personnel for oil & gas, ports, renewable energy, construction, and industrial sectors."],
+  ["Manufacturing services","Drawings, designs, and manufacturing through certified partners, with full manufacturing reports and certificates."],
+  ["General supplies","Supply of certified lifting accessories and personal protective equipment."]]},
+ accr:{title:"Accreditations, certifications & memberships",lead:"As listed in the Splash International company profile. Certificate numbers, approved scope, and validity dates will be added from the current certificates.",verify:"Certificate no. & validity: to be added",types:{acc:"Accreditation",cert:"Certification",mem:"Membership",reg:"Registration"},items:[
+  ["ISO/IEC 17020:2012","Egyptian Accreditation Council (EGAC)","Accredited inspection body","acc"],
+  ["ISO 9001:2015","Quality Management System","Certified","cert"],
+  ["ISO 14001:2015","Environmental Management System","Certified","cert"],
+  ["ISO 45001:2018","Occupational Health & Safety Management System","Certified","cert"],
+  ["LEEA","Lifting Equipment Engineers Association","Full membership","mem"],
+  ["BSC","British Safety Council","Full membership","mem"],
+  ["ASNT","American Society for Nondestructive Testing","Full membership","mem"],
+  ["DROPS","DROPS (UK), dropped objects prevention","Full membership","mem"],
+  ["EGPC","Egyptian General Petroleum Corporation","Approved registration","reg"],
+  ["EGAS","Egyptian Natural Gas Holding Company","Approved registration","reg"]]},
+ info:{address:"Villa 17/3 Mabrouk Shebl St., Ellasilky District, Maadi, Cairo, Egypt",phones:["+20 2 2516 3297","+20 100 099 7267","+20 102 170 6145","+20 100 907 4132"],email:"info@splash-int.com",web:"www.splash-int.com",tagline:"Your First Choice for Certification"},
+ foot:{tag:"Engineering Excellence. Safety Without Compromise.",commit:"Our Commitment: Protecting People. Ensuring Safety. Delivering Confidence."}
+},
+ar:{
+ dir:"rtl", langName:"English",
+ nav:[["home","الرئيسية"],["about","من نحن"],["services","خدماتنا"],["industries","القطاعات"],["projects","المشاريع"],["quality","الجودة والاعتمادات"],["training","التدريب"],["careers","الوظائف"],["contact","اتصل بنا"]],
+ ui:{rfq:"طلب عرض سعر",wa:"واتساب",more:"عرض النطاق",explore:"استكشف خدماتنا",talk:"اطلب فحصاً",ph:"محتوى مؤقت",home:"الرئيسية",scope:"نطاق الخدمات",allServices:"جميع الخدمات",related:"اطلب هذه الخدمة",docref:"مرجع الوثيقة",process:"كيف يتم تنفيذ العمل",sendInq:"إرسال الاستفسار",required:"مطلوب",
+  phContact:"تُضاف من قِبل سبلاش إنترناشونال", news:"الأخبار والإعلانات", newsPh:"ستُنشر أخبار الشركة وإعلاناتها هنا من خلال نظام إدارة المحتوى.", dl:"التحميلات", dlProfile:"ملف الشركة التعريفي (PDF)", dlDocs:"الوثائق الفنية المعتمدة", dlPh:"ستتوفر الملفات بعد اعتمادها للنشر.",
+  formOk:"تم تسجيل الاستفسار (نموذج أولي)", formOkBody:"هذه المعاينة غير مرتبطة بعد بخادم بريد أو نظام إدارة علاقات العملاء. في الموقع الفعلي سيتم إرسال الاستفسار والمرفقات بشكل آمن إلى فريق سبلاش إنترناشونال.",
+  errReq:"يرجى استكمال الحقول المطلوبة المميزة بعلامة *.", errEmail:"يرجى إدخال بريد إلكتروني صحيح للعمل.",
+  attach:"اسحب الملفات هنا أو انقر لإرفاق المستندات والصور", attachHint:"PDF وWord وExcel وJPG وPNG. حتى 10 ملفات.",
+  consent:"أوافق على أن تستخدم سبلاش إنترناشونال المعلومات المقدمة للرد على هذا الاستفسار وفقاً لسياسة الخصوصية.",
+  filterAll:"جميع الأقسام", location:"الموقع", map:"فتح في خرائط Google", social:"تابعونا",
+  rights:"جميع الحقوق محفوظة.", privacy:"سياسة الخصوصية", terms:"شروط الاستخدام", sitemapNote:"معاينة أولية. المحتوى المميز كمحتوى مؤقت بانتظار معلومات الشركة المعتمدة."},
+ home:{
+  eyebrow:"الفحص الهندسي · الاختبار · إصدار الشهادات · السلامة والصحة المهنية · التدريب",
+  h1a:"التميز الهندسي.", h1b:"سلامة بلا تهاون.",
+  lead:"شريك موثوق يقدم حلولاً متكاملة في الفحص الهندسي والاختبار وإصدار الشهادات واستشارات السلامة والصحة المهنية والتدريب المهني.",
+  statement:["حماية الأفراد","ضمان السلامة","تحقيق الثقة"],
+  divTitle:"أربعة أقسام أعمال رئيسية", divLead:"تقدم سبلاش إنترناشونال حلولاً هندسية وحلول سلامة متكاملة من خلال أربعة أقسام أعمال رئيسية.",
+  introTitle:"شريك متكامل في الهندسة والسلامة",
+  whyTitle:"لماذا سبلاش إنترناشونال؟", whyLead:"تسعى سبلاش إنترناشونال إلى ترسيخ مكانتها كشريك فني وشريك سلامة موثوق من خلال الجمع بين خدمات متخصصة متعددة ضمن مؤسسة مهنية واحدة.",
+  indTitle:"القطاعات التي نخدمها", indLead:"لكل قطاع متطلباته التشغيلية ومخاطر معداته وتحدياته الفنية والتزاماته الخاصة بالسلامة.",
+  apprTitle:"منهجية عملنا", apprLead:"نتبع منهجية منظمة في تقديم الخدمات لضمان إدارة كل مهمة باحترافية ووفقاً للمتطلبات المتفق عليها.",
+  qTitle:"الجودة والمعايير والامتثال المهني",
+  ctaTitle:"هل تحتاج إلى فحص معداتك أو اختبارها أو اعتمادها؟", ctaBtn:"ابدأ استفساراً"},
+ overview:[
+  "سبلاش إنترناشونال شركة متخصصة في الفحص الهندسي والاختبار وإصدار الشهادات واستشارات السلامة والصحة المهنية والتدريب الفني، تقدم حلولاً متكاملة للقطاعات الصناعية والتجارية وقطاعات البنية التحتية.",
+  "تقدم الشركة مجموعة شاملة من الخدمات الفنية والمهنية المصممة لضمان سلامة المعدات وموثوقية التشغيل وحماية بيئة العمل والامتثال للمتطلبات التنظيمية والتحسين المستمر في مختلف البيئات الصناعية.",
+  "تتخصص سبلاش إنترناشونال في فحص واختبار معدات الرفع وملحقاتها، والفحص الهندسي، والاختبارات غير الإتلافية (NDT)، وإصدار شهادات صلاحية المعدات، واستشارات السلامة والصحة المهنية، وأنظمة إدارة الصحة والسلامة والبيئة، وبرامج التدريب الفني المتخصصة.",
+  "ومن خلال قدراتها الفنية وكوادرها المؤهلة وإجراءات الفحص المنظمة والتزامها بالتميز المهني، تدعم سبلاش إنترناشونال المؤسسات في حماية العاملين لديها والحفاظ على أصولها وتقليل المخاطر التشغيلية وتحسين الأداء العام.",
+  "وتهدف الشركة إلى بناء علاقات عمل طويلة الأمد من خلال تقديم حلول فنية موثوقة ونتائج فحص دقيقة واستشارات هندسية مهنية وخدمات مخصصة تلبي المتطلبات التشغيلية الخاصة بكل عميل."],
+ vision:"أن نكون مزوداً رائداً ومعترفاً به دولياً لحلول الفحص الهندسي والاختبار وإصدار الشهادات والسلامة والصحة المهنية، متميزين بالتفوق الفني والنزاهة المهنية والابتكار المستمر.",
+ mission:"تقديم خدمات هندسية وخدمات سلامة موثوقة وعالية الجودة من خلال الخبرة الفنية المتخصصة والكوادر المؤهلة وأفضل الممارسات المعترف بها دولياً، لمساعدة عملائنا على تحقيق بيئات عمل أكثر أماناً وعمليات موثوقة وامتثال تنظيمي وأداء أعمال مستدام.",
+ values:[["السلامة أولاً","إعطاء الأولوية لحماية الأرواح والممتلكات وبيئات التشغيل."],["النزاهة المهنية","الالتزام بالشفافية والمساءلة وممارسات العمل الأخلاقية."],["التميز في الجودة","ضمان الدقة والاتساق والموثوقية في كل خدمة نقدمها."],["الكفاءة الفنية","تطبيق المعرفة الهندسية المتخصصة والخبرة العملية."],["رضا العملاء","تطوير حلول فعالة مبنية على متطلبات العملاء وتوقعاتهم."],["التحسين المستمر","الاستثمار في الأفراد والعمليات والتقنيات والتطوير المهني."],["الموثوقية","بناء علاقات دائمة من خلال الالتزام والمسؤولية والنتائج التي يُعتمد عليها."],["الاستقلالية والحيادية","تجنب تضارب المصالح ورفض الهدايا أو المزايا التي تتعارض مع نزاهتنا."]],
+ about:{title:"عن سبلاش إنترناشونال",lead:"نبذة عن الشركة ورؤيتها ورسالتها وقيمها والقدرات التنظيمية التي تقف وراء كل مهمة.",vTitle:"رؤيتنا",mTitle:"رسالتنا",valTitle:"قيمنا المؤسسية",divTitle:"أقسام الشركة وقدراتها التنظيمية",divLead:"تعمل الشركة من خلال وظائف أعمال متخصصة تدعم تقديم خدماتها.",posTitle:"مكانتنا",
+  positioning:["سبلاش إنترناشونال مزود متكامل للحلول الهندسية وحلول السلامة، وليست شركة مقتصرة على نشاط فحص واحد.","ندعم عملاءنا في مختلف مراحل أنشطتهم التشغيلية، بدءاً من فحص المعدات والاختبارات الفنية وصولاً إلى إصدار الشهادات والتقييم الهندسي وإدارة السلامة والتحكم في المخاطر وتطوير كفاءة القوى العاملة.","نلتزم بحماية الأفراد والحفاظ على الأصول وتحسين موثوقية التشغيل ودعم المؤسسات في تحقيق بيئات عمل أكثر أماناً وكفاءة."]},
+ divisions:[
+  ["قسم الفحص الهندسي","يقيّم سلامة وحالة المعدات الصناعية والهياكل المعدنية وخزانات التخزين ومعدات الضغط والأنابيب، ويعدّ تقييمات الحالة الهندسية."],
+  ["قسم فحص واعتماد معدات الرفع","ينفذ الفحص الشامل والفحص الدوري والاختبارات الوظيفية واختبارات الحمل لمعدات الرفع وملحقاتها، ويصدر تقارير الفحص وشهادات الصلاحية."],
+  ["قسم الاختبارات غير الإتلافية","يطبق الفحص البصري والفحص بالموجات فوق الصوتية والجسيمات المغناطيسية والسوائل النافذة وقياس السماكة واختبار الصلادة للكشف عن العيوب السطحية وتحت السطحية دون الإضرار بالمكونات."],
+  ["قسم استشارات السلامة والصحة المهنية","يساعد العملاء على إنشاء وتطبيق وتحسين أنظمة إدارة الصحة والسلامة والبيئة وتقييم المخاطر وخطط الطوارئ والتدقيق والإشراف على السلامة في المواقع."],
+  ["قسم التدريب والتطوير المهني","يصمم وينفذ برامج تدريب فنية وبرامج سلامة تبني كفاءة القوى العاملة وتعزز الوعي بالسلامة."],
+  ["العمليات الفنية وإدارة المشاريع","يخطط للمهام ويخصص الكوادر المؤهلة والموارد الفنية وينسق التنفيذ وفقاً لنطاق العمل المتفق عليه."],
+  ["إدارة الجودة والامتثال","يحافظ على إجراءات منظمة وتوثيق دقيق وتحسين مستمر لضمان تلبية الخدمات لمتطلبات العملاء والجهات التنظيمية والقطاع."]],
+ services:[
+  {id:"lifting",no:"DIV-01",short:"معدات الرفع",title:"فحص واختبار واعتماد معدات الرفع",chips:["الفحص الشامل","اختبار الحمل","شهادة الصلاحية"],
+   summary:"فحص واختبار معدات الرفع وملحقاتها للتحقق من سلامتها الإنشائية وحالتها الميكانيكية وسلامة تشغيلها.",
+   intro:["تقدم سبلاش إنترناشونال خدمات متخصصة في فحص واختبار معدات الرفع وملحقاتها للتحقق من سلامتها الإنشائية وحالتها الميكانيكية وسلامة تشغيلها وصلاحيتها للاستمرار في الاستخدام.","تُنفذ أنشطة الفحص وفقاً للمتطلبات الفنية المعمول بها والمعايير الدولية ذات الصلة وتوصيات الشركات المصنعة والمتطلبات التنظيمية، بما يتناسب مع المعدة ونطاق الفحص.","والهدف هو تحديد العيوب والتآكل والأضرار والظروف غير الآمنة وآليات الانهيار المحتملة التي قد تؤثر على عمليات الرفع."],
+   scope:["فحص الرافعات العلوية والجسرية","فحص الرافعات المتنقلة والمحمولة على الشاحنات","فحص الرافعات البرجية","فحص الرافعات الشوكية","فحص منصات العمل المتنقلة المرتفعة (MEWPs)","فحص رافعات الأفراد ومعدات رفع الأشخاص","فحص الروافع والونشات","فحص أدوات وملحقات الرفع","فحص حمالات الحبال السلكية","فحص حمالات السلاسل","فحص الحمالات القماشية والدائرية","فحص الشياكل والخطافات ومسامير العين وملحقات التوصيل","فحص عوارض الرفع وعوارض الفرد","فحص أدوات الرفع أسفل الخطاف","اختبار الحمل واختبار حمل الإثبات","الاختبار الوظيفي والتشغيلي","الفحص الشامل والفحص الدوري","تقارير الفحص وشهادات الصلاحية"],
+   extra:[["عملية الفحص وإصدار الشهادات",["تشمل عملية الفحص مراجعة بيانات تعريف المعدة ووثائقها، وإجراء الفحوصات البصرية والمادية، وتقييم حالة المكونات الحرجة، وإجراء الاختبارات الوظيفية واختبارات الحمل المطبقة، وتقييم نتائج الفحص وتوثيقها.","يجوز إصدار تقرير الفحص وشهادة الصلاحية للمعدات التي تستوفي معايير القبول المعمول بها، وذلك وفقاً لنطاق الفحص ومتطلبات الاعتماد المطبقة."]]],
+   steps:["مراجعة تعريف المعدة ووثائقها","الفحص البصري والمادي","تقييم المكونات الحرجة","الاختبارات الوظيفية واختبارات الحمل","التقييم والتقرير وشهادة الصلاحية"],cat:1},
+  {id:"ndt",no:"DIV-02",short:"الفحص الهندسي والاختبارات غير الإتلافية",title:"الفحص الهندسي والاختبارات غير الإتلافية (NDT)",chips:["UT","MT","PT","VT","UTM"],
+   summary:"تقييم سلامة وحالة المعدات والهياكل واللحامات والخزانات والمكونات باستخدام طرق غير إتلافية.",
+   intro:["تقدم سبلاش إنترناشونال خدمات الفحص الهندسي والاختبارات غير الإتلافية لتقييم سلامة وحالة وموثوقية المعدات الصناعية والهياكل المعدنية والوصلات الملحومة وخزانات التخزين والمكونات الميكانيكية.","تساعد هذه الخدمات في تحديد العيوب السطحية وتحت السطحية وتدهور المواد والتآكل ونقص السماكة وغيرها من العيوب المحتملة دون الإضرار غير الضروري بالمكونات التي يتم فحصها.","وتطبق الشركة طرق الفحص المناسبة بناءً على خصائص المواد وشكل المكونات وظروف التشغيل ومتطلبات العميل."],
+   scope:["الفحص البصري (VT)","الفحص بالموجات فوق الصوتية (UT)","الفحص بالجسيمات المغناطيسية (MT / MPI)","الفحص بالسوائل النافذة (PT / DPI)","قياس السماكة بالموجات فوق الصوتية (UTM)","اختبار الصلادة (HB)","فحص وتقييم اللحامات","فحص الهياكل الفولاذية","فحص خزانات التخزين","فحص معدات الضغط","فحص الأنابيب وخطوط الأنابيب","تقييم التآكل ومراقبة السماكة","فحص المعدات الميكانيكية","تقييم الحالة الهندسية","تقارير الفحص الفني والتوثيق"],
+   extra:[["التقييم الهندسي وإعداد التقارير",["يُدعم كل نشاط فحص بعملية فنية منظمة تشمل تحديد نطاق الفحص، واختيار تقنيات الاختبار المناسبة، وإجراء الفحوصات، وتسجيل القياسات والملاحظات، وتقييم النتائج وفق معايير القبول المعمول بها، وإعداد تقارير فنية مهنية.","وتوفر النتائج للعملاء معلومات قيّمة لتخطيط الصيانة واتخاذ القرارات التشغيلية وإدارة سلامة الأصول والإجراءات التصحيحية."]]],
+   steps:["تحديد نطاق الفحص","اختيار تقنيات الاختبار","إجراء الفحوصات وتسجيل القياسات","التقييم وفق معايير القبول","إعداد التقرير الفني"],cat:3},
+  {id:"hse",no:"DIV-03",short:"استشارات السلامة والصحة المهنية",title:"استشارات السلامة والصحة المهنية والبيئة",chips:["ISO 45001","HIRA","JSA","التدقيق"],
+   summary:"استشارات في الصحة والسلامة والبيئة لإنشاء وتطبيق وتحسين ممارسات فعالة للسلامة والصحة المهنية والبيئة.",
+   intro:["تقدم سبلاش إنترناشونال خدمات استشارية مهنية في مجال الصحة والسلامة والبيئة لمساعدة المؤسسات على إنشاء وتطبيق والحفاظ على ممارسات فعالة لإدارة السلامة والصحة المهنية والبيئة وتحسينها.","وتدعم الشركة عملاءها في تحديد مخاطر بيئة العمل وتقييم المخاطر التشغيلية ووضع التدابير الوقائية والحمائية وتحسين أداء السلامة وضمان الامتثال للمتطلبات القانونية والتنظيمية والدولية.","ويركز النهج الاستشاري على التطبيق العملي والأداء المستدام للسلامة وليس على التوثيق فقط."],
+   scope:["استشارات السلامة والصحة المهنية","استشارات الإدارة البيئية","تطوير وتطبيق أنظمة إدارة الصحة والسلامة والبيئة","تطبيق ودعم ISO 45001","تطبيق ودعم ISO 14001","دعم إدارة الجودة ISO 9001","دعم متطلبات جهات الفحص ISO/IEC 17020، حيثما ينطبق","تحديد المخاطر وتقييمها (HIRA)","تحليل سلامة العمل (JSA)","إعداد ومراجعة تقييمات المخاطر","إعداد ومراجعة بيانات طرق العمل","إعداد خطط الاستجابة للطوارئ","إعداد خطط الإنقاذ","تقييم الجاهزية والاستجابة للطوارئ","استشارات الوقاية من الحريق والحماية منه","فحوصات السلامة في بيئة العمل","تدقيق الصحة والسلامة والبيئة وتقييم الامتثال","دعم التدقيق الداخلي","تخطيط الإجراءات التصحيحية والوقائية","دعم التحقيق في الحوادث والوقائع","مراقبة أداء الصحة والسلامة والبيئة وإعداد التقارير","الإشراف على السلامة في المواقع","توفير كوادر مؤهلة في الصحة والسلامة والبيئة","إجراءات السلامة والوثائق التشغيلية"],
+   extra:[["دعم التوثيق والإدارة في الصحة والسلامة والبيئة",["تساعد الشركة المؤسسات في إعداد والحفاظ على الوثائق الفنية والإدارية اللازمة لدعم الإدارة الفعالة للسلامة، بما في ذلك السياسات والإجراءات وتقييمات المخاطر وخطط الطوارئ وقوائم الفحص وتقارير التدقيق وتعليمات السلامة ووثائق الرقابة التشغيلية."]],["خدمات الصحة والسلامة والبيئة في المواقع",["يمكن لسبلاش إنترناشونال توفير كوادر سلامة متخصصة ودعم استشاري للمواقع الصناعية ومشاريع الإنشاءات والموانئ والمنشآت الصناعية وغيرها من بيئات التشغيل، وفقاً لمتطلبات العميل ونطاق العمل المتفق عليه."]]],
+   steps:null,cat:5},
+  {id:"training",no:"DIV-04",short:"التدريب وورش العمل",title:"التدريب المهني وورش العمل الفنية",chips:["مكافحة الحريق","العمل على المرتفعات","أعمال الربط والرفع"],
+   summary:"برامج تدريب وورش عمل متخصصة لتحسين كفاءة القوى العاملة والوعي بالسلامة والقدرات الفنية.",cat:7}],
+ training:{title:"التدريب المهني وورش العمل الفنية",
+  intro:["تقدم سبلاش إنترناشونال برامج تدريب متخصصة وورش عمل للتطوير المهني تهدف إلى تحسين كفاءة القوى العاملة وتعزيز الوعي بالسلامة وتقوية القدرات الفنية للموظفين في مختلف القطاعات.","تجمع منهجية التدريب بين المعرفة النظرية والعروض العملية والجلسات التفاعلية والسيناريوهات الصناعية الواقعية لضمان اكتساب المشاركين معارف ومهارات قابلة للتطبيق.","ويمكن تخصيص البرامج التدريبية وفقاً للأنشطة التشغيلية للعميل ومتطلبات القوى العاملة ودرجة التعرض للمخاطر وأهداف تطوير الكفاءات."],
+  progTitle:"تشمل البرامج التدريبية",
+  programs:["التدريب على السلامة والصحة المهنية","مكافحة الحريق الأساسية والمتقدمة","الاستجابة للطوارئ والجاهزية","الإسعافات الأولية","السلامة في العمل على المرتفعات","دخول الأماكن المحصورة والسلامة فيها","سلامة عمليات الرفع وأعمال الربط","التوعية بسلامة الرافعات ومعدات الرفع","تقييم المخاطر وتحديدها","التدريب على تحليل سلامة العمل","التوعية بالسلامة الصناعية","السلامة الكهربائية","معدات الحماية الشخصية (PPE)","أنظمة تصاريح العمل","التوعية البيئية","الوقاية من الحوادث والإبلاغ عنها","ورش عمل متخصصة في الفحص الفني","تدريب مخصص في السلامة الصناعية"],
+  methTitle:"طرق تقديم التدريب",
+  methods:"يمكن تقديم الأنشطة التدريبية من خلال جلسات في القاعات الدراسية وورش عمل تطبيقية وتدريب في الموقع وعروض عملية وبرامج تدريب مؤسسية مخصصة.",
+  modes:["جلسات دراسية","ورش عمل تطبيقية","تدريب في الموقع","عروض عملية","برامج مؤسسية"],
+  admin:"قد تشمل إدارة التدريب تسجيل المشاركين ومتابعة الحضور والمواد التدريبية والتقييمات وتقييم الكفاءة وتوثيق إتمام التدريب، وفقاً للبرنامج التدريبي المتفق عليه.",
+  calTitle:"الدورات القادمة", calPh:"ستُنشر مواعيد الدورات ومدتها ومكانها والمقاعد المتاحة من خلال نظام إدارة المحتوى بعد اعتماد التقويم التدريبي.",
+  regTitle:"الاستفسار والتسجيل في التدريب", regLead:"سجّل المشاركين في برنامج أو اطلب دورة مؤسسية مخصصة."},
+ industries:{title:"القطاعات التي نخدمها",lead:"تقدم سبلاش إنترناشونال خدمات متخصصة لمجموعة متنوعة من القطاعات الصناعية والتجارية، إدراكاً منها بأن لكل قطاع متطلباته التشغيلية ومخاطر معداته وتحدياته الفنية والتزاماته الخاصة بالسلامة.",
+  items:[["port","الموانئ والقطاع البحري","دعم الموانئ والمحطات وشركات الشحن والمشغلين البحريين من خلال فحص معدات الرفع وفحص معدات مناولة البضائع وخدمات الاختبارات غير الإتلافية واستشارات السلامة التشغيلية وتدريب القوى العاملة."],
+  ["oil","قطاع النفط والغاز","تقديم الفحص الهندسي وتقييم سلامة المعدات والاختبارات غير الإتلافية واعتماد معدات الرفع واستشارات الصحة والسلامة والبيئة ودعم إدارة السلامة لمنشآت النفط والغاز والعمليات المرتبطة بها."],
+  ["con","الإنشاءات والمقاولات","دعم شركات الإنشاءات ومشاريع البنية التحتية من خلال فحص معدات الرفع واستشارات السلامة في المواقع وتقييم المخاطر وبيانات طرق العمل والإشراف على السلامة والتدريب المتخصص."],
+  ["mfg","المصانع والمنشآت الصناعية","تقديم خدمات الفحص والاختبار للآلات الصناعية ومعدات الرفع والهياكل المعدنية وخزانات التخزين والمكونات الميكانيكية، إلى جانب استشارات السلامة في بيئة العمل والتدريب الفني."],
+  ["pet","قطاع البتروكيماويات","تقديم الفحص المتخصص والاختبارات غير الإتلافية وتقييم حالة المعدات واستشارات السلامة ودعم إدارة المخاطر التشغيلية لمنشآت البتروكيماويات."],
+  ["log","الخدمات اللوجستية والمستودعات","دعم المستودعات ومراكز التوزيع ومشغلي الخدمات اللوجستية من خلال فحص الرافعات الشوكية وفحص ملحقات الرفع وتقييم معدات مناولة المواد وخدمات السلامة المهنية."],
+  ["nrg","البنية التحتية والطاقة","تقديم الفحص الهندسي واستشارات السلامة والتقييم الفني وتدريب القوى العاملة لمشاريع البنية التحتية والمرافق والطاقة."]]},
+ quality:{title:"الجودة والمعايير والامتثال المهني",
+  intro:["تُعد الجودة والموثوقية الفنية من المبادئ الأساسية في تقديم خدمات سبلاش إنترناشونال.","وتركز الشركة على الإجراءات التشغيلية المنظمة والكفاءة الفنية والتوثيق الدقيق والتحسين المستمر لضمان تلبية خدماتها لمتطلبات العملاء والجهات التنظيمية والقطاع."],
+  stdTitle:"أنظمة الإدارة والمعايير الفنية",stdLead:"أنظمة الإدارة والمعايير الفنية ذات الصلة بأعمالنا.",
+  cols:["المعيار","العنوان","الحالة"],
+  stds:[["ISO 9001:2015","أنظمة إدارة الجودة","شهادة معتمدة"],["ISO 14001:2015","أنظمة الإدارة البيئية","شهادة معتمدة"],["ISO 45001:2018","أنظمة إدارة السلامة والصحة المهنية","شهادة معتمدة"],["ISO/IEC 17020:2012","تقييم المطابقة: متطلبات تشغيل مختلف أنواع الجهات التي تقوم بالفحص","معتمدة من EGAC"],["الأكواد الفنية","المعايير الدولية والأكواد الفنية ذات الصلة بمعدات الرفع والاختبارات غير الإتلافية والفحص الهندسي والسلامة الصناعية","تُطبق حسب الحاجة"]],
+  certTitle:"الشهادات والاعتمادات والعضويات",
+  certPh:"أضف هنا شهادات الشركة الفعلية: الجهة المانحة ورقم الشهادة والنطاق المعتمد وتواريخ السريان مع نسخة ممسوحة ضوئياً. يجب أن تعكس كل المعلومات النطاق المعتمد الحالي والصلاحية والتفويض.",
+  certSlots:["شهادة نظام الإدارة","اعتماد جهة الفحص","العضويات المهنية","مؤهلات الكوادر (مثل مستويات NDT)"]},
+ projects:{title:"المشاريع والخبرات الفنية",
+  intro:"تمثل محفظة مشاريع سبلاش إنترناشونال قدراتها العملية وخبرتها في تقديم خدمات الفحص الهندسي والاختبار وإصدار الشهادات والاستشارات والتدريب في مختلف القطاعات.",
+  intro2:"تعرض المحفظة مراجع المشاريع الموثقة ومعلومات المشاريع المعتمدة فقط.",
+  fields:["اسم المشروع","العميل أو القطاع","الموقع","نطاق العمل","الخدمات المقدمة","المعدات / الأصول","الأنشطة الفنية","الإنجاز","الوثائق الداعمة"],
+  phTitle:"مرجع مشروع بانتظار الاعتماد",phBody:"يُستبدل بملف مشروع معتمد. يُنشر اسم العميل فقط عند وجود تفويض بذلك.",
+  sample:"نموذج تخطيط"},
+ why:[["محفظة خدمات متكاملة","مجموعة شاملة من خدمات الفحص والاختبار وإصدار الشهادات والهندسة واستشارات الصحة والسلامة والبيئة والتدريب الفني."],["الخبرة الفنية","كوادر فنية متخصصة تمتلك المعرفة والخبرة العملية في الفحص الهندسي والسلامة الصناعية."],["منهجية فحص مهنية","أنشطة فحص منظمة وطرق اختبار مناسبة وتقييم فني مبني على المتطلبات المعمول بها."],["توثيق فني دقيق","تقارير فحص واضحة ونتائج موثقة وسجلات فنية منظمة لدعم قرارات العملاء والتزاماتهم بالامتثال."],["حلول تركز على القطاع","خدمات مطورة وفق المتطلبات التشغيلية والتحديات الفنية لمختلف القطاعات الصناعية."],["الالتزام بالسلامة","تركيز ثابت على حماية الأفراد والمعدات والمنشآت وعمليات الأعمال."],["شراكات طويلة الأمد","بناء علاقات مهنية من خلال الموثوقية وسرعة الاستجابة والشفافية والتحسين المستمر للخدمة."]],
+ approach:[["فهم متطلبات العميل","تحديد احتياجات العميل وظروف التشغيل وتوقعات الخدمة والمتطلبات الفنية المعمول بها."],["التقييم الفني والتخطيط","تحديد نطاق العمل ومنهجية الفحص أو الاستشارة والموارد المطلوبة وترتيبات التنفيذ."],["تنفيذ الخدمة","تنفيذ أنشطة الفحص أو الاختبار أو الاستشارة أو التدريب من خلال كوادر مؤهلة وموارد فنية مناسبة."],["التقييم والتوثيق","مراجعة النتائج الفنية وتقييمها وإعداد التقارير والوثائق الداعمة المطلوبة."],["التواصل مع العميل والمتابعة","إبلاغ النتائج ومعالجة الملاحظات الفنية ودعم العملاء بالتوصيات ومتطلبات المتابعة ضمن النطاق المتفق عليه."]],
+ careers:{title:"الوظائف",lead:"فرص مهنية للمهندسين والمفتشين وفنيي الاختبارات غير الإتلافية ومتخصصي الصحة والسلامة والبيئة والمدربين الذين يشاركوننا الالتزام بالسلامة والتميز الفني.",
+  vacTitle:"الوظائف المتاحة",vacPh:"ستُعرض الوظائف المتاحة هنا من خلال نظام إدارة المحتوى، مع الموقع والمتطلبات وزر التقديم لكل وظيفة.",
+  areas:["مفتشو معدات الرفع","فنيو الاختبارات غير الإتلافية","مفتشون هندسيون","مسؤولو ومشرفو السلامة","مدربو السلامة","منسقون فنيون"],areasTitle:"المجالات التي نوظف فيها",areasNote:"مجالات استرشادية مبنية على أقسام خدماتنا.",
+  formTitle:"طلب توظيف",formLead:"أرسل سيرتك الذاتية للفرص الحالية أو المستقبلية.",
+  f:{name:"الاسم الكامل",email:"البريد الإلكتروني",phone:"الهاتف",position:"الوظيفة المطلوبة",exp:"سنوات الخبرة",quals:"المؤهلات والشهادات",cv:"أرفق السيرة الذاتية والشهادات"}},
+ contact:{title:"التواصل وتطوير الأعمال",lead:"ترحب سبلاش إنترناشونال باستفسارات المؤسسات الصناعية والمقاولين وأصحاب المشاريع والمصنّعين والجهات التجارية الباحثة عن خدمات مهنية في الفحص الهندسي والاختبار وإصدار الشهادات واستشارات الصحة والسلامة والبيئة والتدريب.",
+  catTitle:"ما الذي تحتاجه؟",
+  cats:["طلب فحص","طلب اختبار حمل","طلب اعتماد معدات","طلب خدمات الاختبارات غير الإتلافية","طلب فحص هندسي","طلب استشارات الصحة والسلامة والبيئة","طلب كوادر الصحة والسلامة والبيئة","طلب تدريب مؤسسي","طلب استشارة فنية","استفسار عام"],
+  formTitle:"استفسار وطلب عرض سعر",
+  f:{company:"اسم الشركة",person:"الشخص المسؤول",email:"البريد الإلكتروني للعمل",phone:"الهاتف",cat:"فئة الخدمة",details:"تفاصيل المشروع أو المعدات",detailsPh:"نوع المعدة، العدد، السعة / حمل التشغيل الآمن، تاريخ آخر فحص…",loc:"الموقع",extra:"متطلبات إضافية"},
+  chTitle:"قنوات التواصل",ch:[["المكتب الرئيسي","Address"],["الهاتف","Phone"],["البريد الإلكتروني","Email"],["واتساب للأعمال","WhatsApp"],["ساعات العمل","Hours"]]},
+ facts:{title:"حقائق عن الشركة",items:[["سنة التأسيس","2017"],["الشكل القانوني","شركة مساهمة مصرية"],["المقر الرئيسي","المعادي، القاهرة، مصر"],["العلامة التجارية","مسجلة رسمياً بوزارة التجارة والصناعة المصرية"],["خبرة فريق العمل","أكثر من 15 عاماً"]],presenceTitle:"أين نعمل",presence:["مصر","سلطنة عمان","تنزانيا","اليمن","الجزائر","ليبيا"],presenceText:"انطلاقاً من مقرها الرئيسي في القاهرة، توسعت سبلاش إنترناشونال في الأسواق الدولية في سلطنة عمان وتنزانيا واليمن والجزائر وليبيا."},
+ stats:{title:"سبلاش إنترناشونال بالأرقام",note:"أرقام من الملف التعريفي للشركة، وسيتم تحديثها قبل الإطلاق.",items:[["+80,000","شهادة فحص صادرة"],["+850","مشروع منجز"],["+88","عميل محلي"],["+4","عملاء دوليون"],["+15","عاماً من خبرة فريق العمل"]]},
+ special:{title:"خدمات ميدانية متخصصة",lead:"خدمات إضافية تقدمها فرقنا الميدانية وشركاؤنا المعتمدون.",items:[
+  ["خطط الرفع الآمن","إعداد خطط الرفع والربط والإشراف على عمليات الرفع لمنع الحوادث وحماية الأفراد والمنشآت."],
+  ["فحص واعتماد السقالات","فحص السقالات واعتمادها وإصدار شهادات سلامتها، مع تصميم السقالات وفق المواصفات العالمية."],
+  ["فحص مواسير وأنابيب الحفر","فحص واختبار مواسير وأنابيب حفر الآبار البرية والبحرية وفق المعايير الدولية."],
+  ["مسح الأجسام المتساقطة","الكشف عن الأجسام المعرضة للسقوط من المرتفعات والتحكم فيها."],
+  ["المعايرة والاختبار الهيدروستاتيكي","معايرة أجهزة الضغط والحرارة والموازين وإجراء الاختبارات الهيدروستاتيكية من خلال شركاء معتمدين."],
+  ["العمل بالحبال والعمل على المرتفعات","العمل الآمن على المرتفعات باستخدام تقنيات الحبال من خلال فرق معتمدة دولياً."],
+  ["فرق إنقاذ الأماكن المحصورة","فرق إنقاذ سريعة معتمدة ومدربة للعمل داخل الأماكن المحصورة أو على المرتفعات."],
+  ["توريد العمالة المؤهلة","توفير كوادر إدارية وفنية مؤهلة لقطاعات النفط والغاز والموانئ والطاقة المتجددة والإنشاءات والصناعة."],
+  ["خدمات التصنيع","الرسومات والتصميمات والتصنيع من خلال شركاء معتمدين، مع تقارير تصنيع وشهادات كاملة."],
+  ["التوريدات العمومية","توريد ملحقات الرفع المعتمدة ومعدات الحماية الشخصية."]]},
+ accr:{title:"الاعتمادات والشهادات والعضويات",lead:"وفقاً لما ورد في الملف التعريفي لسبلاش إنترناشونال. ستُضاف أرقام الشهادات والنطاق المعتمد وتواريخ السريان من الشهادات الحالية.",verify:"رقم الشهادة وتاريخ السريان: يُضاف لاحقاً",types:{acc:"اعتماد",cert:"شهادة",mem:"عضوية",reg:"تسجيل"},items:[
+  ["ISO/IEC 17020:2012","المجلس الوطني للاعتماد (EGAC)","جهة تفتيش معتمدة","acc"],
+  ["ISO 9001:2015","نظام إدارة الجودة","شهادة معتمدة","cert"],
+  ["ISO 14001:2015","نظام الإدارة البيئية","شهادة معتمدة","cert"],
+  ["ISO 45001:2018","نظام إدارة السلامة والصحة المهنية","شهادة معتمدة","cert"],
+  ["LEEA","رابطة مهندسي معدات الرفع","عضوية كاملة","mem"],
+  ["BSC","المجلس البريطاني للسلامة","عضوية كاملة","mem"],
+  ["ASNT","الجمعية الأمريكية للاختبارات غير الإتلافية","عضوية كاملة","mem"],
+  ["DROPS","منظمة التحكم في الأجسام المتساقطة (المملكة المتحدة)","عضوية كاملة","mem"],
+  ["EGPC","الهيئة المصرية العامة للبترول","تسجيل معتمد","reg"],
+  ["EGAS","الشركة القابضة للغازات الطبيعية","تسجيل معتمد","reg"]]},
+ info:{address:"فيلا 17/3 شارع مبروك شبل، منطقة اللاسلكي، المعادي، القاهرة، مصر",phones:["+20 2 2516 3297","+20 100 099 7267","+20 102 170 6145","+20 100 907 4132"],email:"info@splash-int.com",web:"www.splash-int.com",tagline:"اختيارك الأول للحصول على شهادة معتمدة"},
+ foot:{tag:"التميز الهندسي. سلامة بلا تهاون.",commit:"التزامنا: حماية الأفراد. ضمان السلامة. تحقيق الثقة."}
+}};
+
+/* ---------- Icons for industries ---------- */
+const IC={
+ port:'<path d="M4 26h26M8 26V12l6-4v18M14 8h10l-4 6M20 14v12M24 20h6v6" fill="none" stroke="currentColor" stroke-width="2"/>',
+ oil:'<path d="M17 4l-6 22h12L17 4zM13 18h8M9 26h16M17 4v-1" fill="none" stroke="currentColor" stroke-width="2"/>',
+ con:'<path d="M6 30V6h3v24M9 8h20l-3 4M9 8l6 6M26 12v6M24 18h4v3h-4z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ mfg:'<path d="M4 28V14l7 4v-4l7 4v-4l7 4V6h5v22z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ pet:'<path d="M8 28V10h6v18M14 16h6v12M20 6h6v22M4 28h26M11 10V6" fill="none" stroke="currentColor" stroke-width="2"/>',
+ log:'<path d="M4 26h12V12H4zM16 18h6l4 4v4H16M8 30a2 2 0 1 0 0-.1M22 30a2 2 0 1 0 0-.1M8 12V8h4v4" fill="none" stroke="currentColor" stroke-width="2"/>',
+ nrg:'<path d="M17 3l-9 14h7l-3 14 11-17h-7z" fill="none" stroke="currentColor" stroke-width="2"/>'};
+
+/* ---------- State ---------- */
+let lang="en";
+try{const s=localStorage.getItem("splash-lang");if(s==="ar"||s==="en")lang=s}catch(e){}
+let preCat=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L=()=>D[lang];
+
+/* ---------- Shared fragments ---------- */
+function heroSVG(){return `
+<svg class="hero-svg" viewBox="0 0 540 420" role="img" aria-label="Overhead crane inspection schematic" dir="ltr">
+ <g fill="none" stroke="currentColor" stroke-width="2">
+  <rect x="50" y="78" width="14" height="300"/><rect x="476" y="78" width="14" height="300"/>
+  <rect x="40" y="70" width="460" height="28"/>
+  <polyline points="40,98 63,70 86,98 109,70 132,98 155,70 178,98 201,70 224,98 247,70 270,98 293,70 316,98 339,70 362,98 385,70 408,98 431,70 454,98 477,70 500,98" stroke-width="1.2" opacity=".55"/>
+  <rect x="238" y="98" width="64" height="20"/><circle cx="252" cy="122" r="4"/><circle cx="288" cy="122" r="4"/>
+ </g>
+ <g class="rope"><line x1="262" y1="118" x2="262" y2="240" stroke="currentColor" stroke-width="1.5"/><line x1="278" y1="118" x2="278" y2="240" stroke="currentColor" stroke-width="1.5"/></g>
+ <g class="hook-grp" fill="none" stroke="currentColor" stroke-width="2">
+  <rect x="250" y="240" width="40" height="30" rx="3"/>
+  <path d="M270 270v14a12 12 0 1 1-12 12" stroke-width="3" stroke-linecap="round" class="sig" style="stroke:var(--signal)"/>
+  <path d="M248 308l-34 30M292 308l34 30" stroke-width="1.4"/>
+  <rect x="200" y="338" width="140" height="40"/>
+  <path d="M200 358h140M235 338v40M270 338v40M305 338v40" stroke-width=".8" opacity=".4"/>
+ </g>
+ <line x1="20" y1="378" x2="520" y2="378" stroke="currentColor" stroke-width="2"/>
+ <path d="M20 384l8-6M40 384l8-6M60 384l8-6M80 384l8-6M100 384l8-6M120 384l8-6M140 384l8-6M160 384l8-6M180 384l8-6M200 384l8-6M220 384l8-6M240 384l8-6M260 384l8-6M280 384l8-6M300 384l8-6M320 384l8-6M340 384l8-6M360 384l8-6M380 384l8-6M400 384l8-6M420 384l8-6M440 384l8-6M460 384l8-6M480 384l8-6M500 384l8-6" stroke="currentColor" stroke-width="1" opacity=".4"/>
+ <g class="dim" stroke-width="1" fill="none"><line x1="57" y1="44" x2="483" y2="44"/><path d="M57 38v12M483 38v12M63 40l-6 4 6 4M477 40l6 4-6 4"/>
+  <line x1="516" y1="98" x2="516" y2="378"/><path d="M510 98h12M510 378h12M512 104l4-6 4 6M512 372l4 6 4-6"/></g>
+ <text x="270" y="36" text-anchor="middle">SPAN</text>
+ <text x="530" y="240" text-anchor="middle" transform="rotate(-90 530 240)">HEIGHT OF LIFT</text>
+ <g class="sig" stroke-width="1.4"><circle cx="160" cy="84" r="16"/><line x1="148" y1="72" x2="118" y2="30"/></g>
+ <text x="40" y="24" class="sigt">THOROUGH EXAMINATION</text>
+ <g class="sig" stroke-width="1.4"><line x1="300" y1="296" x2="380" y2="250"/></g>
+ <text x="384" y="246" class="sigt">SWL ___ t</text>
+ <text x="384" y="262">HOOK · VISUAL / MT</text>
+ <g class="sig" stroke-width="1.4"><line x1="340" y1="360" x2="400" y2="330"/></g>
+ <text x="404" y="326" class="sigt">LOAD TEST</text>
+ <text x="404" y="342">PER APPLICABLE STD</text>
+ <text x="72" y="406">SPL · LIFTING EQUIPMENT · REF DIV-01</text>
+</svg>`}
+
+function pageHead(code,title,lead,crumbs){
+ const t=L();
+ return `<section class="band phead mark-bg"><div class="wrap">
+  <div class="crumb"><a href="#home">${t.ui.home}</a>${crumbs.map(c=>` / ${c[0]?`<a href="#${c[0]}">${esc(c[1])}</a>`:esc(c[1])}`).join("")}</div>
+  <div class="code" dir="ltr" style="text-align:start">${code}</div>
+  <h1>${esc(title)}</h1>${lead?`<p class="lead">${esc(lead)}</p>`:""}
+ </div></section>`}
+function secHead(code,title,lead){return `<div class="sec-head"><div class="code"><span dir="ltr">${code}</span></div><h2>${esc(title)}</h2>${lead?`<p class="lead">${esc(lead)}</p>`:""}</div>`}
+function ph(label,body){return `<div class="ph"><span class="ph-label">${esc(label||L().ui.ph)}</span>${body?`<p>${esc(body)}</p>`:""}</div>`}
+function tagCards(){
+ const t=L();
+ return `<div class="tags">${t.services.map(s=>`<a class="tag" href="#${s.id}">
+   <div class="tag-top"><span class="tag-no" dir="ltr">${s.no}</span><span class="code" dir="ltr">SPL</span></div>
+   <h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p>
+   <div class="chips">${s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+   <span class="more">${t.ui.more} <span class="flip" style="display:inline-block">→</span></span></a>`).join("")}</div>`}
+function stepsBlock(items){return `<div class="steps">${items.map(a=>`<div class="step"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`).join("")}</div>`}
+function industriesGrid(){return `<div class="ind">${L().industries.items.map(i=>`<article><svg viewBox="0 0 34 34" aria-hidden="true">${IC[i[0]]}</svg><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></article>`).join("")}</div>`}
+function stdTable(){
+ const q=L().quality;
+ return `<div class="tbl-wrap"><table><thead><tr>${q.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${q.stds.map(s=>`<tr><td class="std" dir="ltr" style="text-align:start">${esc(s[0])}</td><td>${esc(s[1])}</td><td><span class="pill">${esc(s[2])}</span></td></tr>`).join("")}</tbody></table></div>`}
+function cta(){const t=L();return `<section class="band cta"><div class="wrap"><h2>${t.home.ctaTitle}</h2><div class="hero-cta"><a class="btn btn-signal" href="#contact">${t.home.ctaBtn}</a><a class="btn btn-ghost" href="#services">${t.ui.explore}</a></div></div></section>`}
+function fileField(id,label){const t=L();return `<div class="field full"><label for="${id}">${esc(label)}</label><label class="drop" id="${id}-drop" for="${id}"><input type="file" id="${id}" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"><span>${t.ui.attach}</span><br><small>${t.ui.attachHint}</small><ul class="files" id="${id}-list"></ul></label></div>`}
+
+function statsStrip(){const st=L().stats;return `<section class="stats"><div class="wrap">${st.items.map(x=>`<div class="stat"><b dir="ltr">${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div><div class="wrap stats-note">${st.note}</div></section>`}
+function accrGrid(){const a=L().accr;return `<div class="accr">${a.items.map(x=>`<article class="acard ${x[3]}"><span class="typ">${a.types[x[3]]}</span><span class="std" dir="ltr" style="text-align:start">${x[0]}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><span class="ver">${a.verify}</span></article>`).join("")}</div>`}
+function specialGrid(){const sp=L().special;return `<div class="grid g3">${sp.items.map(x=>`<div class="item"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div>`}
+
+/* ---------- Pages ---------- */
+const P={
+home(){const t=L(),h=t.home;return `
+ <section class="band hero mark-bg"><div class="wrap">
+  <div class="hero-copy"><div class="code">${h.eyebrow}</div>
+   <h1>${h.h1a}<br><span class="accent">${h.h1b}</span></h1>
+   <p class="lead">${h.lead}</p>
+   <div class="hero-cta"><a class="btn btn-signal" href="#contact">${t.ui.talk}</a><a class="btn btn-ghost" href="#services">${t.ui.explore}</a></div>
+  </div>
+  <div>${heroSVG()}</div></div>
+  <div class="statement"><div class="wrap">${h.statement.map(s=>`<span>${s}</span>`).join("")}</div></div>
+ </section>
+ <div class="redline"></div>${statsStrip()}
+ <section class="sec"><div class="wrap">${secHead("SPL-00 / DIVISIONS",h.divTitle,h.divLead)}${tagCards()}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap split"><div>${secHead("SPL-01 / PROFILE",h.introTitle)}<div class="prose">${t.overview.slice(0,3).map(p=>`<p>${p}</p>`).join("")}</div><p style="margin-top:1.2rem"><a href="#about" style="color:var(--signal);font-weight:600">${t.nav[1][1]} <span class="flip" style="display:inline-block">→</span></a></p></div>
+  <div class="vm" style="grid-template-columns:1fr"><div class="panel"><span class="code">${t.about.vTitle}</span><p>${t.vision}</p></div><div class="panel"><span class="code">${t.about.mTitle}</span><p>${t.mission}</p></div></div></div></section>
+ <section class="band sec"><div class="wrap">${secHead("SPL-07 / WHY",h.whyTitle,h.whyLead)}<div class="grid g4">${t.why.map(w=>`<div class="item"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("")}</div></div></section>
+ <section class="sec"><div class="wrap">${secHead("SPL-04 / SECTORS",h.indTitle,h.indLead)}${industriesGrid()}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-08 / METHOD",h.apprTitle,h.apprLead)}${stepsBlock(t.approach)}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap split"><div>${secHead("SPL-05 / QA",h.qTitle,t.quality.intro[1])}${stdTable()}<div class="chips" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem">${t.accr.items.slice(4).map(x=>`<span class="chip" style="font-size:.78rem" title="${esc(x[1])}">${x[0]} · ${esc(x[2])}</span>`).join("")}</div><p style="margin-top:1rem"><a href="#quality" style="color:var(--signal);font-weight:600">${t.accr.title} <span class="flip" style="display:inline-block">→</span></a></p></div>
+  <div class="aside-box" style="position:static"><h3>${t.ui.news}</h3>${ph(null,t.ui.newsPh)}<h3>${t.ui.dl}</h3><div class="downloads"><button class="btn btn-ghost btn-sm" type="button" disabled>${t.ui.dlProfile}</button><button class="btn btn-ghost btn-sm" type="button" disabled>${t.ui.dlDocs}</button></div><p class="code" style="text-transform:none;letter-spacing:0">${t.ui.dlPh}</p></div></div></section>
+ ${cta()}`},
+about(){const t=L(),a=t.about;return pageHead("SPL-01 / ABOUT",a.title,a.lead,[[null,t.nav[1][1]]])+`
+ <section class="sec"><div class="wrap split"><div class="prose">${t.overview.map(p=>`<p>${p}</p>`).join("")}</div>
+  <div class="aside-box"><div class="panel"><span class="code">${a.posTitle}</span><div class="prose" style="margin-top:.6rem">${a.positioning.map(p=>`<p>${p}</p>`).join("")}</div></div></div></div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-01.1 / FACTS",t.facts.title)}<div class="facts">${t.facts.items.map(f=>`<div><span class="code">${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div></div></section>
+ <section class="band mark-bg sec"><div class="wrap split"><div>${secHead("SPL-01.2 / PRESENCE",t.facts.presenceTitle,t.facts.presenceText)}<div class="countries">${t.facts.presence.map(c=>`<span>${c}</span>`).join("")}</div></div><div class="grid g2" style="align-self:end">${t.stats.items.slice(0,4).map(x=>`<div class="item"><h3 dir="ltr" style="text-align:start;font-size:1.8rem">${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div></section>
+ <section class="sec"><div class="wrap vm"><div class="panel"><span class="code" dir="ltr" style="text-align:start">SPL-02 / VISION</span><h3>${a.vTitle}</h3><p>${t.vision}</p></div><div class="panel"><span class="code" dir="ltr" style="text-align:start">SPL-02 / MISSION</span><h3>${a.mTitle}</h3><p>${t.mission}</p></div></div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-02 / VALUES",a.valTitle)}<div class="values">${t.values.map(v=>`<div class="item"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join("")}</div></div></section>
+ <section class="band sec"><div class="wrap">${secHead("SPL-09 / DIVISIONS",a.divTitle,a.divLead)}<div class="grid g3">${t.divisions.map(d=>`<div class="item"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join("")}</div></div></section>
+ <section class="sec"><div class="wrap">${secHead("SPL-08 / METHOD",t.home.apprTitle,t.home.apprLead)}${stepsBlock(t.approach)}</div></section>${cta()}`},
+services(){const t=L();return pageHead("SPL-03 / SERVICES",t.nav[2][1],t.home.divLead,[[null,t.nav[2][1]]])+`
+ <section class="sec"><div class="wrap">${tagCards()}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-03.5 / FIELD",t.special.title,t.special.lead)}${specialGrid()}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-08 / METHOD",t.home.apprTitle,t.home.apprLead)}${stepsBlock(t.approach)}</div></section>${cta()}`},
+service(id){const t=L(),s=t.services.find(x=>x.id===id);return pageHead(`SPL-03 / ${s.no}`,s.title,s.summary,[["services",t.nav[2][1]],[null,s.short]])+`
+ <section class="sec"><div class="wrap split"><div style="display:grid;gap:2.5rem;min-width:0">
+  <div class="prose">${s.intro.map(p=>`<p>${p}</p>`).join("")}</div>
+  <div><h2 style="margin-bottom:1.2rem">${t.ui.scope}</h2><ul class="scope">${s.scope.map((x,i)=>`<li><span class="n" dir="ltr">${s.no.slice(-2)}.${String(i+1).padStart(2,"0")}</span><span>${x}</span></li>`).join("")}</ul></div>
+  ${s.extra.map(e=>`<div class="prose"><h2>${e[0]}</h2>${e[1].map(p=>`<p>${p}</p>`).join("")}</div>`).join("")}
+  ${s.steps?`<div><h2 style="margin-bottom:1.2rem">${t.ui.process}</h2><div class="steps">${s.steps.map(x=>`<div class="step"><h3>${x}</h3></div>`).join("")}</div></div>`:""}
+ </div>
+ <aside class="aside-box"><div class="panel" style="display:grid;gap:1rem"><span class="code" dir="ltr" style="text-align:start">${t.ui.docref} · ${s.no}</span><h3>${t.ui.related}</h3><p style="color:var(--muted);font-size:.93rem">${t.contact.cats[s.cat-1]}</p><a class="btn btn-signal" href="#contact" data-cat="${s.cat}">${t.ui.rfq}</a></div>
+  <div class="panel" style="display:grid;gap:.6rem"><span class="code">${t.ui.allServices}</span>${t.services.filter(x=>x.id!==id).map(x=>`<a href="#${x.id}" style="text-decoration:none;font-weight:600;display:flex;justify-content:space-between;gap:1rem"><span>${x.short}</span><span class="code" dir="ltr">${x.no}</span></a>`).join("")}</div></aside>
+ </div></section>${cta()}`},
+industries(){const t=L(),i=t.industries;return pageHead("SPL-04 / SECTORS",i.title,i.lead,[[null,t.nav[3][1]]])+`<section class="sec"><div class="wrap">${industriesGrid()}</div></section>${cta()}`},
+projects(){const t=L(),p=t.projects;return pageHead("SPL-06 / PORTFOLIO",p.title,p.intro,[[null,t.nav[4][1]]])+`
+ <section class="sec"><div class="wrap"><p class="lead" style="margin-bottom:1.5rem">${p.intro2}</p>
+  <div class="filters" id="pf"><button type="button" aria-pressed="true" data-f="all">${t.ui.filterAll}</button>${t.services.map(s=>`<button type="button" aria-pressed="false" data-f="${s.id}">${s.short}</button>`).join("")}</div>
+  <div class="grid g3" id="plist">${t.services.concat(t.services.slice(0,2)).map((s,i)=>`<article class="ph proj" data-div="${s.id}"><span class="ph-label">${p.sample} · ${t.ui.ph}</span><h3>${p.phTitle}</h3><p>${p.phBody}</p>
+   <dl>${p.fields.map((f,k)=>`<dt>${f}</dt><dd>${k===4?esc(s.short):`<span class="ph-inline">—</span>`}</dd>`).join("")}</dl></article>`).join("")}</div>
+ </div></section>${cta()}`},
+quality(){const t=L(),q=t.quality;return pageHead("SPL-05 / QA",q.title,q.intro[0],[[null,t.nav[5][1]]])+`
+ <section class="sec"><div class="wrap"><div class="prose" style="margin-bottom:2.5rem"><p>${q.intro[1]}</p></div>${secHead("SPL-05.1 / STANDARDS",q.stdTitle,q.stdLead)}${stdTable()}</div></section>
+ <section class="sec" style="padding-top:0"><div class="wrap">${secHead("SPL-05.2 / CERTIFICATES",t.accr.title,t.accr.lead)}${accrGrid()}</div></section>${cta()}`},
+training(){const t=L(),r=t.training;return pageHead("SPL-03 / DIV-04",r.title,r.intro[0],[[null,t.nav[6][1]]])+`
+ <section class="sec"><div class="wrap split"><div style="display:grid;gap:2.5rem;min-width:0"><div class="prose">${r.intro.slice(1).map(p=>`<p>${p}</p>`).join("")}</div>
+  <div><h2 style="margin-bottom:1.2rem">${r.progTitle}</h2><ul class="scope">${r.programs.map((x,i)=>`<li><span class="n" dir="ltr">TR.${String(i+1).padStart(2,"0")}</span><span>${x}</span></li>`).join("")}</ul></div>
+  <div class="prose"><h2>${r.methTitle}</h2><p>${r.methods}</p><div class="chips" style="display:flex;flex-wrap:wrap;gap:.4rem">${r.modes.map(m=>`<span class="chip" style="font-size:.78rem">${m}</span>`).join("")}</div><p>${r.admin}</p></div>
+  <div><h2 style="margin-bottom:1.2rem">${r.calTitle}</h2>${ph(null,r.calPh)}</div></div>
+  <aside class="aside-box"><div class="panel"><h3>${r.regTitle}</h3><p style="color:var(--muted);font-size:.92rem;margin:.4rem 0 1rem">${r.regLead}</p>${trainingForm()}</div></aside></div></section>`},
+careers(){const t=L(),c=t.careers;return pageHead("SPL-10 / CAREERS",c.title,c.lead,[[null,t.nav[7][1]]])+`
+ <section class="sec"><div class="wrap split"><div style="display:grid;gap:2.5rem;min-width:0"><div><h2 style="margin-bottom:1.2rem">${c.vacTitle}</h2>${ph(null,c.vacPh)}</div>
+  <div><h2 style="margin-bottom:.4rem">${c.areasTitle}</h2><p class="code" style="text-transform:none;letter-spacing:0;margin-bottom:1rem">${c.areasNote}</p><div class="grid g3">${c.areas.map(a=>`<div class="item"><h3>${a}</h3></div>`).join("")}</div></div></div>
+  <aside class="aside-box"><div class="panel"><h3>${c.formTitle}</h3><p style="color:var(--muted);font-size:.92rem;margin:.4rem 0 1rem">${c.formLead}</p>${careerForm()}</div></aside></div></section>`},
+contact(){const t=L(),c=t.contact,u=t.ui;return pageHead("SPL-11 / CONTACT",c.title,c.lead,[[null,t.nav[8][1]]])+`
+ <section class="sec"><div class="wrap split"><div style="display:grid;gap:1.75rem;min-width:0">
+  <div><h2 style="margin-bottom:1rem">${c.catTitle}</h2><div class="cats" id="cats">${c.cats.map((x,i)=>`<button type="button" data-c="${i+1}" aria-pressed="false">${x}</button>`).join("")}</div></div>
+  <div class="panel"><h2 style="margin-bottom:1.25rem;font-size:1.5rem">${c.formTitle}</h2>${rfqForm()}</div></div>
+  <aside class="aside-box"><div class="panel" style="display:grid;gap:1rem"><h3>${c.chTitle}</h3>
+   <div class="chan"><span class="code">${c.ch[0][0]}</span><span class="v">${t.info.address}</span><a href="https://www.google.com/maps/search/?api=1&query=Villa+17%2F3+Mabrouk+Shebl+St%2C+Maadi%2C+Cairo%2C+Egypt" target="_blank" rel="noopener" style="color:var(--signal);font-size:.88rem">${u.map} ↗</a></div>
+   <div class="chan"><span class="code">${c.ch[1][0]}</span>${t.info.phones.map(n=>`<a href="tel:${n.replace(/\s/g,"")}" dir="ltr" style="text-align:start">${n}</a>`).join("")}</div>
+   <div class="chan"><span class="code">${c.ch[2][0]}</span><a href="mailto:${t.info.email}" dir="ltr" style="text-align:start">${t.info.email}</a></div>
+   <div class="chan"><span class="code">${c.ch[3][0]}</span><span class="ph-inline" style="justify-self:start">${u.phContact}</span></div>
+   <div class="chan"><span class="code">${c.ch[4][0]}</span><span class="ph-inline" style="justify-self:start">${u.phContact}</span></div>
+  </div></aside></div></section>`}
+};
+
+/* ---------- Forms ---------- */
+function rfqForm(){const t=L(),f=t.contact.f,u=t.ui;return `<form class="rfq" id="rfq" novalidate>
+ <div class="fgrid">
+  <div class="field"><label for="q-company">${f.company} <span class="req">*</span></label><input id="q-company" name="company" required autocomplete="organization"></div>
+  <div class="field"><label for="q-person">${f.person} <span class="req">*</span></label><input id="q-person" name="person" required autocomplete="name"></div>
+  <div class="field"><label for="q-email">${f.email} <span class="req">*</span></label><input id="q-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+  <div class="field"><label for="q-phone">${f.phone} <span class="req">*</span></label><input id="q-phone" name="phone" type="tel" required autocomplete="tel" dir="ltr"></div>
+  <div class="field"><label for="q-cat">${f.cat} <span class="req">*</span></label><select id="q-cat" name="cat" required>${t.contact.cats.map((x,i)=>`<option value="${i+1}" ${preCat==i+1?"selected":""}>${x}</option>`).join("")}</select></div>
+  <div class="field"><label for="q-loc">${f.loc} <span class="req">*</span></label><input id="q-loc" name="loc" required></div>
+  <div class="field full"><label for="q-details">${f.details} <span class="req">*</span></label><textarea id="q-details" name="details" required placeholder="${f.detailsPh}"></textarea></div>
+  <div class="field full"><label for="q-extra">${f.extra}</label><textarea id="q-extra" name="extra" style="min-height:80px"></textarea></div>
+  ${fileField("q-files",u.attach.split(" or ")[0]==u.attach?u.attach:u.attach)}
+ </div>
+ <label class="check"><input type="checkbox" id="q-consent" required> <span>${u.consent} <span class="req">*</span></span></label>
+ <div class="err" id="rfq-err" hidden></div>
+ <button class="btn btn-signal" type="submit" style="justify-self:start">${u.sendInq}</button>
+ <div id="rfq-ok" hidden></div></form>`}
+function trainingForm(){const t=L(),f=t.contact.f,u=t.ui,r=t.training;return `<form class="rfq" id="trf" novalidate>
+ <div class="field"><label for="t-company">${f.company} <span class="req">*</span></label><input id="t-company" required></div>
+ <div class="field"><label for="t-person">${f.person} <span class="req">*</span></label><input id="t-person" required></div>
+ <div class="field"><label for="t-email">${f.email} <span class="req">*</span></label><input id="t-email" type="email" required dir="ltr"></div>
+ <div class="field"><label for="t-phone">${f.phone}</label><input id="t-phone" type="tel" dir="ltr"></div>
+ <div class="field"><label for="t-prog">${r.progTitle} <span class="req">*</span></label><select id="t-prog" required>${r.programs.map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field"><label for="t-mode">${r.methTitle}</label><select id="t-mode">${r.modes.map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field"><label for="t-num">${lang==="ar"?"عدد المشاركين":"Number of participants"}</label><input id="t-num" type="number" min="1" value="10" dir="ltr"></div>
+ <label class="check"><input type="checkbox" id="t-consent" required> <span>${u.consent} <span class="req">*</span></span></label>
+ <div class="err" hidden></div>
+ <button class="btn btn-signal" type="submit">${lang==="ar"?"إرسال طلب التسجيل":"Submit registration"}</button><div class="okbox" hidden></div></form>`}
+function careerForm(){const t=L(),c=t.careers.f,u=t.ui;return `<form class="rfq" id="crf" novalidate>
+ <div class="field"><label for="c-name">${c.name} <span class="req">*</span></label><input id="c-name" required></div>
+ <div class="field"><label for="c-email">${c.email} <span class="req">*</span></label><input id="c-email" type="email" required dir="ltr"></div>
+ <div class="field"><label for="c-phone">${c.phone}</label><input id="c-phone" type="tel" dir="ltr"></div>
+ <div class="field"><label for="c-pos">${c.position} <span class="req">*</span></label><select id="c-pos" required>${t.careers.areas.map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field"><label for="c-exp">${c.exp}</label><input id="c-exp" type="number" min="0" dir="ltr"></div>
+ <div class="field"><label for="c-quals">${c.quals}</label><textarea id="c-quals" style="min-height:80px"></textarea></div>
+ ${fileField("c-files",c.cv)}
+ <label class="check"><input type="checkbox" id="c-consent" required> <span>${u.consent} <span class="req">*</span></span></label>
+ <div class="err" hidden></div>
+ <button class="btn btn-signal" type="submit">${u.sendInq}</button><div class="okbox" hidden></div></form>`}
+
+function wireFiles(id){
+ const inp=document.getElementById(id); if(!inp)return;
+ const drop=document.getElementById(id+"-drop"), list=document.getElementById(id+"-list");
+ const show=files=>{list.innerHTML=[...files].slice(0,10).map(f=>`<li>▪ ${esc(f.name)} · ${(f.size/1024).toFixed(0)} KB</li>`).join("")};
+ inp.addEventListener("change",()=>show(inp.files));
+ ["dragenter","dragover"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("over")}));
+ ["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("over")}));
+ drop.addEventListener("drop",ev=>{try{inp.files=ev.dataTransfer.files}catch(e){} show(ev.dataTransfer.files)});
+}
+function wireForm(form){
+ if(!form)return;
+ form.addEventListener("submit",ev=>{
+  ev.preventDefault(); const u=L().ui;
+  const err=form.querySelector(".err"), ok=form.querySelector("#rfq-ok,.okbox");
+  const bad=[...form.querySelectorAll("[required]")].filter(el=>el.type==="checkbox"?!el.checked:!el.value.trim());
+  form.querySelectorAll("[aria-invalid]").forEach(el=>el.removeAttribute("aria-invalid"));
+  bad.forEach(el=>el.setAttribute("aria-invalid","true"));
+  const em=form.querySelector('input[type="email"]');
+  let msg=""; if(bad.length)msg=u.errReq; else if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value))msg=u.errEmail;
+  if(msg){err.textContent=msg;err.hidden=false;ok.hidden=true;(bad[0]||em).focus();return}
+  err.hidden=true; ok.innerHTML=`<div class="notice"><strong>${u.formOk}</strong><p>${u.formOkBody}</p></div>`; ok.hidden=false;
+ });
+}
+
+/* ---------- Render ---------- */
+function chrome(){
+ const t=L(); const r=document.documentElement;
+ r.lang=lang; r.dir=t.dir;
+ $("#lang").textContent=t.langName; $("#lang").setAttribute("aria-label",lang==="en"?"التبديل إلى العربية":"Switch to English");
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t.ui[el.dataset.i]);
+ $("#nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}" data-r="${n[0]}">${n[1]}</a>`).join("");
+ $("#foot").innerHTML=`<div class="wrap">
+  <div style="display:grid;gap:.8rem;align-content:start"><img class="flogo lg-en" src="assets/logo-mark-left-white.png" alt="Splash International"><img class="flogo lg-ar" src="assets/logo-mark-right-white.png" alt="إسبلاش إنترناشونال"><p style="color:var(--band-fg);font-weight:600">${t.foot.tag}</p><p>${t.info.tagline}</p><p>${t.foot.commit}</p></div>
+  <div><h4>${t.nav[2][1]}</h4><ul>${t.services.map(s=>`<li><a href="#${s.id}">${s.short}</a></li>`).join("")}</ul></div>
+  <div><h4>${lang==="ar"?"الشركة":"Company"}</h4><ul>${[t.nav[1],t.nav[3],t.nav[4],t.nav[5],t.nav[7]].map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join("")}</ul></div>
+  <div><h4>${t.nav[8][1]}</h4><ul><li><a href="#contact">${t.ui.rfq}</a></li><li><a href="#training">${t.training.regTitle}</a></li><li>${t.info.address}</li><li dir="ltr" style="text-align:start">${t.info.phones[0]}</li><li dir="ltr" style="text-align:start">${t.info.email}</li></ul><h4 style="margin-top:1.2rem">${t.ui.social}</h4><ul style="display:flex;gap:1rem"><li>LinkedIn</li><li>Facebook</li><li>X</li></ul></div>
+  <div class="foot-base"><span>© ${new Date().getFullYear()} Splash International. ${t.ui.rights}</span><span>${t.ui.sitemapNote}</span><span>${t.ui.privacy} · ${t.ui.terms}</span></div></div>`;
+}
+const ROUTES=["home","about","services","lifting","ndt","hse","industries","projects","quality","training","careers","contact"];
+function render(){
+ let r=(location.hash||"#home").slice(1); if(!ROUTES.includes(r))r="home";
+ const app=$("#app");
+ app.innerHTML=["lifting","ndt","hse"].includes(r)?P.service(r):P[r]();
+ const navKey=["lifting","ndt","hse"].includes(r)?"services":r;
+ document.querySelectorAll("#nav a").forEach(a=>a.dataset.r===navKey?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const t=L(); document.title=(r==="home"?"Splash International":(t.nav.find(n=>n[0]===navKey)||[0,""])[1]+" · Splash International");
+ // wire
+ wireFiles("q-files"); wireFiles("c-files");
+ ["#rfq","#trf","#crf"].forEach(s=>wireForm($(s)));
+ const cats=$("#cats"); if(cats){
+  const mark=v=>cats.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==v?"true":"false"));
+  if(preCat)mark(preCat);
+  cats.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#q-cat").value=b.dataset.c;mark(b.dataset.c);$("#q-company").focus()});
+  $("#q-cat").addEventListener("change",e=>mark(e.target.value));
+ }
+ const pf=$("#pf"); if(pf)pf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));document.querySelectorAll("#plist article").forEach(a=>a.hidden=!(b.dataset.f==="all"||a.dataset.div===b.dataset.f))});
+ $("#nav").classList.remove("open"); $("#menu").setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cat]");preCat=a?Number(a.dataset.cat):(e.target.closest('a[href="#contact"]')?null:preCat)},true);
+$("#lang").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("splash-lang",lang)}catch(e){}chrome();render()});
+$("#menu").addEventListener("click",()=>{const n=$("#nav");n.classList.toggle("open");$("#menu").setAttribute("aria-expanded",n.classList.contains("open"))});
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+chrome(); render();
+</script>
